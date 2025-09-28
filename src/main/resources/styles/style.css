@@ -33,7 +33,7 @@
 }
 
 .login-button {
-    -fx-pref-width: 300px;
+    -fx-pref-width: 250px;
     -fx-pref-height: 45px;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
@@ -43,11 +43,17 @@
 }
 
 .login-button:hover {
-    -fx-background-color: #0d1a4d;
+    -fx-background-color: #0d1a4a;
 }
 
 .exit-button {
     -fx-background-color: #b21f1f;
+    -fx-pref-width: 250px;
+    -fx-pref-height: 45px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
 }
 
 .exit-button:hover {

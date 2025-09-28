@@ -47,7 +47,6 @@ public class UserService {
             throw new DatabaseException("Authentication failed due to database error", e);
         }
     }
-
     public void createUser(User user, String plainPassword) throws BusinessException, DatabaseException {
         validateUser(user, plainPassword);
 
@@ -55,7 +54,7 @@ public class UserService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO users (username, password, role) VALUES (?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, user.getUsername().trim().toLowerCase());
                     stmt.setString(2, PasswordUtil.hashPassword(plainPassword));
                     stmt.setString(3, user.getRole());
@@ -65,9 +64,11 @@ public class UserService {
                         throw new SQLException("Creating user failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            user.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            user.setId(rs.getInt(1));
                         } else {
                             throw new SQLException("Creating user failed, no ID obtained.");
                         }

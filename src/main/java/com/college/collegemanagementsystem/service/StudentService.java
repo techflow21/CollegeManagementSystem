@@ -22,13 +22,13 @@ public class StudentService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO students (student_id, first_name, last_name, date_of_birth, gender, address, phone, email, class_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, student.getStudentId().trim().toUpperCase());
                     stmt.setString(2, capitalizeFirstLetter(student.getFirstName().trim()));
                     stmt.setString(3, capitalizeFirstLetter(student.getLastName().trim()));
                     stmt.setDate(4, student.getDateOfBirth() != null ?
                             Date.valueOf(student.getDateOfBirth()) : null);
-                    stmt.setString(5, student.getGender());
+                    stmt.setString(5, student.getGender().trim().toUpperCase());
                     stmt.setString(6, student.getAddress() != null ? student.getAddress().trim() : null);
                     stmt.setString(7, student.getPhone() != null ? student.getPhone().trim() : null);
                     stmt.setString(8, student.getEmail() != null ? student.getEmail().trim().toLowerCase() : null);
@@ -39,9 +39,11 @@ public class StudentService {
                         throw new SQLException("Creating student failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            student.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            student.setId(rs.getInt(1));
                         }
                     }
 

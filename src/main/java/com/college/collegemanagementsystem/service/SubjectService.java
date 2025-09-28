@@ -22,7 +22,7 @@ public class SubjectService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO subjects (subject_code, subject_name, description, credit_hours) VALUES (?, ?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, subject.getSubjectCode().trim().toUpperCase());
                     stmt.setString(2, subject.getSubjectName().trim());
                     stmt.setString(3, subject.getDescription() != null ? subject.getDescription().trim() : null);
@@ -33,9 +33,11 @@ public class SubjectService {
                         throw new SQLException("Creating subject failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            subject.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            subject.setId(rs.getInt(1));
                         }
                     }
 

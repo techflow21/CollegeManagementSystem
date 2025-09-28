@@ -48,10 +48,10 @@
             <content>
                 <VBox spacing="20" styleClass="dashboard-content">
                     <children>
-                        <!-- Metrics Grid -->
-                        <GridPane fx:id="metricsGrid" hgap="20" vgap="20" styleClass="metrics-container">
+                    <!-- Metric Area -->
+                        <HBox fx:id="metricsContainer" spacing="20" styleClass="metrics-container" alignment="CENTER">
                             <!-- Metric cards will be added dynamically -->
-                        </GridPane>
+                        </HBox>
 
                         <!-- Charts -->
                         <HBox spacing="20" styleClass="charts-container">

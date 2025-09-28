@@ -2,7 +2,7 @@ module CollegeManagementSystem {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
-
+    requires org.xerial.sqlitejdbc;
     // Requires JDBC/SQLite and Logging
     requires java.sql;
     requires org.apache.logging.log4j;

@@ -22,19 +22,18 @@ public class ClassService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO classes (class_name, class_code, teacher_id) VALUES (?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, clazz.getClassName().trim());
                     stmt.setString(2, clazz.getClassCode().trim().toUpperCase());
                     stmt.setInt(3, clazz.getTeacherId());
 
-                    int affectedRows = stmt.executeUpdate();
-                    if (affectedRows == 0) {
-                        throw new SQLException("Creating class failed, no rows affected.");
-                    }
+                    stmt.executeUpdate();
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            clazz.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID (SQLite compatible)
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            clazz.setId(rs.getInt(1));
                         }
                     }
 

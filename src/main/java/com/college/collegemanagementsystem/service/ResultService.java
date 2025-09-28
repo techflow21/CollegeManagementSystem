@@ -22,11 +22,11 @@ public class ResultService {
             conn.setAutoCommit(false);
             try {
                 String sql = """
-                    INSERT INTO results (student_id, subject_id, term_id, session_id, class_id, 
-                                        marks_obtained, total_marks, grade)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    """;
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                INSERT INTO results (student_id, subject_id, term_id, session_id, class_id, 
+                                    marks_obtained, total_marks, grade)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setInt(1, result.getStudentId());
                     stmt.setInt(2, result.getSubjectId());
                     stmt.setInt(3, result.getTermId());
@@ -41,9 +41,11 @@ public class ResultService {
                         throw new SQLException("Creating result failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            result.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            result.setId(rs.getInt(1));
                         }
                     }
 

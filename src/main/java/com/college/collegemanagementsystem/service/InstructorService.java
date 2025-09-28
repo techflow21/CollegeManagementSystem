@@ -22,13 +22,13 @@ public class InstructorService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO teachers (teacher_id, first_name, last_name, date_of_birth, gender, address, phone, email, subject_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, teacher.getTeacherId().trim().toUpperCase());
                     stmt.setString(2, capitalizeFirstLetter(teacher.getFirstName().trim()));
                     stmt.setString(3, capitalizeFirstLetter(teacher.getLastName().trim()));
                     stmt.setDate(4, teacher.getDateOfBirth() != null ?
                             Date.valueOf(teacher.getDateOfBirth()) : null);
-                    stmt.setString(5, teacher.getGender());
+                    stmt.setString(5, teacher.getGender().trim().toUpperCase());
                     stmt.setString(6, teacher.getAddress() != null ? teacher.getAddress().trim() : null);
                     stmt.setString(7, teacher.getPhone() != null ? teacher.getPhone().trim() : null);
                     stmt.setString(8, teacher.getEmail() != null ? teacher.getEmail().trim().toLowerCase() : null);
@@ -39,9 +39,11 @@ public class InstructorService {
                         throw new SQLException("Creating teacher failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            teacher.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            teacher.setId(rs.getInt(1));
                         }
                     }
 
@@ -138,7 +140,7 @@ public class InstructorService {
                 stmt.setString(3, capitalizeFirstLetter(teacher.getLastName().trim()));
                 stmt.setDate(4, teacher.getDateOfBirth() != null ?
                         Date.valueOf(teacher.getDateOfBirth()) : null);
-                stmt.setString(5, teacher.getGender());
+                stmt.setString(5, teacher.getGender().trim().toUpperCase());
                 stmt.setString(6, teacher.getAddress() != null ? teacher.getAddress().trim() : null);
                 stmt.setString(7, teacher.getPhone() != null ? teacher.getPhone().trim() : null);
                 stmt.setString(8, teacher.getEmail() != null ? teacher.getEmail().trim().toLowerCase() : null);

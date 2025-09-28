@@ -23,12 +23,12 @@ public class MainApplication extends Application {
             FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("/fxml/login.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
             scene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
-            scene.getStylesheets().add(getClass().getResource("/styles/responsive.css").toExternalForm());
+            //scene.getStylesheets().add(getClass().getResource("/styles/responsive.css").toExternalForm());
 
             stage.setTitle("College Management System");
             stage.setScene(scene);
-            stage.setMinWidth(600);
-            stage.setMinHeight(500);
+            stage.setMinWidth(800);
+            stage.setMinHeight(700);
             stage.show();
 
             logger.info("Application started successfully");

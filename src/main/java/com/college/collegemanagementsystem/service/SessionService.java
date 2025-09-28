@@ -22,7 +22,7 @@ public class SessionService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO sessions (session_name, start_date, end_date, is_active) VALUES (?, ?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, session.getSessionName().trim());
                     stmt.setDate(2, Date.valueOf(session.getStartDate()));
                     stmt.setDate(3, Date.valueOf(session.getEndDate()));
@@ -33,9 +33,11 @@ public class SessionService {
                         throw new SQLException("Creating session failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            session.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            session.setId(rs.getInt(1));
                         }
                     }
 

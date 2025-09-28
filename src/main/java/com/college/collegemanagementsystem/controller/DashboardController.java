@@ -17,6 +17,7 @@ import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.apache.logging.log4j.LogManager;
@@ -33,8 +34,12 @@ public class DashboardController {
 
     @FXML
     private Label welcomeLabel;
+
+    //private GridPane metricsGrid;
+
     @FXML
-    private GridPane metricsGrid;
+    private HBox metricsContainer;
+
     @FXML
     private LineChart<String, Number> enrollmentLineChart;
     @FXML
@@ -209,15 +214,16 @@ public class DashboardController {
         recentTeachersTable.setPlaceholder(new Label("No instructors found"));
     }
 
+    /*
     private void loadMetrics() {
         try {
             int totalStudents = studentService.getTotalStudents();
-            int totalTeachers = instructorService.getTotalTeachers(); // Changed from instructorService
+            int totalTeachers = instructorService.getTotalTeachers();
             int totalSubjects = subjectService.getTotalSubjects();
             int activeSessions = sessionService.getActiveSessionsCount();
 
             createMetricCard("Total Students", String.valueOf(totalStudents), "students-icon");
-            createMetricCard("Total Teachers", String.valueOf(totalTeachers), "teachers-icon");
+            createMetricCard("Total Instructors", String.valueOf(totalTeachers), "teachers-icon");
             createMetricCard("Total Subjects", String.valueOf(totalSubjects), "subjects-icon");
             createMetricCard("Active Sessions", String.valueOf(activeSessions), "sessions-icon");
         } catch (Exception e) {
@@ -239,6 +245,43 @@ public class DashboardController {
 
         card.getChildren().addAll(titleLabel, valueLabel);
         metricsGrid.getChildren().add(card);
+    }
+    */
+
+    private void loadMetrics() {
+        try {
+            // Clear existing metrics
+            metricsContainer.getChildren().clear();
+
+            int totalStudents = studentService.getTotalStudents();
+            int totalTeachers = instructorService.getTotalTeachers();
+            int totalSubjects = subjectService.getTotalSubjects();
+            int activeSessions = sessionService.getActiveSessionsCount();
+
+            createMetricCard("Total Students", String.valueOf(totalStudents), "students-icon");
+            createMetricCard("Total Teachers", String.valueOf(totalTeachers), "teachers-icon");
+            createMetricCard("Total Subjects", String.valueOf(totalSubjects), "subjects-icon");
+            createMetricCard("Active Sessions", String.valueOf(activeSessions), "sessions-icon");
+        } catch (Exception e) {
+            logger.error("Error loading metrics", e);
+            AlertUtil.showError("Data Error", "Could not load dashboard metrics");
+        }
+    }
+
+    private void createMetricCard(String title, String value, String iconStyle) {
+        VBox card = new VBox(10);
+        card.getStyleClass().add("metric-card");
+        card.getStyleClass().add(iconStyle);
+        card.setPrefSize(200, 120); // Set preferred size
+
+        Label titleLabel = new Label(title);
+        titleLabel.getStyleClass().add("metric-title");
+
+        Label valueLabel = new Label(value);
+        valueLabel.getStyleClass().add("metric-value");
+
+        card.getChildren().addAll(titleLabel, valueLabel);
+        metricsContainer.getChildren().add(card);
     }
 
     private void loadChartData() {
@@ -296,28 +339,28 @@ public class DashboardController {
     }
 
     // Add this to your DashboardController.java
-    private void setupResponsiveBehavior() {
-        // Get the scene width
-        Scene scene = welcomeLabel.getScene();
-
-        scene.widthProperty().addListener((obs, oldVal, newVal) -> {
-            double width = newVal.doubleValue();
-
-            // Clear existing responsive classes
-            scene.getRoot().getStyleClass().remove("small-screen");
-            scene.getRoot().getStyleClass().remove("medium-screen");
-
-            // Apply responsive classes based on width
-            if (width < 768) {
-                scene.getRoot().getStyleClass().add("small-screen");
-            } else if (width < 1024) {
-                scene.getRoot().getStyleClass().add("medium-screen");
-            }
-        });
-
-        // Trigger initial resize
-        scene.getRoot().applyCss();
-    }
+//    private void setupResponsiveBehavior() {
+//        // Get the scene width
+//        Scene scene = welcomeLabel.getScene();
+//
+//        scene.widthProperty().addListener((obs, oldVal, newVal) -> {
+//            double width = newVal.doubleValue();
+//
+//            // Clear existing responsive classes
+//            scene.getRoot().getStyleClass().remove("small-screen");
+//            scene.getRoot().getStyleClass().remove("medium-screen");
+//
+//            // Apply responsive classes based on width
+//            if (width < 768) {
+//                scene.getRoot().getStyleClass().add("small-screen");
+//            } else if (width < 1024) {
+//                scene.getRoot().getStyleClass().add("medium-screen");
+//            }
+//        });
+//
+//        // Trigger initial resize
+//        scene.getRoot().applyCss();
+//    }
 
     private void setupDatePickers() {
         // Set default date range to last 30 days

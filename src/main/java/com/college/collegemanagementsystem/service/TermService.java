@@ -23,7 +23,7 @@ public class TermService {
             conn.setAutoCommit(false);
             try {
                 String sql = "INSERT INTO terms (term_name, session_id, start_date, end_date, is_active) VALUES (?, ?, ?, ?, ?)";
-                try (PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                     stmt.setString(1, term.getTermName().trim());
                     stmt.setInt(2, term.getSessionId());
                     stmt.setDate(3, Date.valueOf(term.getStartDate()));
@@ -35,9 +35,11 @@ public class TermService {
                         throw new SQLException("Creating term failed, no rows affected.");
                     }
 
-                    try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
-                        if (generatedKeys.next()) {
-                            term.setId(generatedKeys.getInt(1));
+                    // Get the last inserted row ID for SQLite
+                    try (Statement keyStmt = conn.createStatement();
+                         ResultSet rs = keyStmt.executeQuery("SELECT last_insert_rowid()")) {
+                        if (rs.next()) {
+                            term.setId(rs.getInt(1));
                         }
                     }
 

@@ -61,14 +61,14 @@ public class LoginController {
             // Load CSS files
             Scene scene = new Scene(root);
             URL styleCss = getClass().getResource("/styles/style.css");
-            URL responsiveCss = getClass().getResource("/styles/responsive.css");
+            //URL responsiveCss = getClass().getResource("/styles/responsive.css");
 
             if (styleCss != null) {
                 scene.getStylesheets().add(styleCss.toExternalForm());
             }
-            if (responsiveCss != null) {
-                scene.getStylesheets().add(responsiveCss.toExternalForm());
-            }
+//            if (responsiveCss != null) {
+//                scene.getStylesheets().add(responsiveCss.toExternalForm());
+//            }
 
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(scene);
