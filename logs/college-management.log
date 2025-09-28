@@ -753,3 +753,7 @@ java.lang.NullPointerException: Cannot invoke "java.net.URL.toExternalForm()" be
 	at javafx.graphics/com.sun.glass.ui.win.WinApplication.lambda$runLoop$0(WinApplication.java:168) [javafx-graphics-26-ea+7-win.jar:?]
 	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
 2025-09-28 22:35:53.634 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-28 22:37:21.350 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 22:37:21.354 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 22:37:22.028 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 22:39:16.065 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
