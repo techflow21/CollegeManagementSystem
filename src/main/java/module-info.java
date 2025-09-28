@@ -1,0 +1,18 @@
+module CollegeManagementSystem {
+    requires javafx.controls;
+    requires javafx.fxml;
+    requires javafx.graphics;
+
+    // Requires JDBC/SQLite and Logging
+    requires java.sql;
+    requires org.apache.logging.log4j;
+    requires bcrypt;
+
+    // Opens packages for FXML reflection and exports for external use
+    opens com.college.collegemanagementsystem to javafx.fxml;
+    opens com.college.collegemanagementsystem.model to javafx.base;
+    exports com.college.collegemanagementsystem;
+    exports com.college.collegemanagementsystem.controller;
+    opens com.college.collegemanagementsystem.controller to javafx.fxml;
+
+}

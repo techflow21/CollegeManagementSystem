@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.ResultController"
+      styleClass="form-container">
+    <children>
+        <Label text="Result Management" styleClass="form-title" />
+
+        <!-- Result Form -->
+        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Student:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="studentCombo" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Subject:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="subjectCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Term:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="termCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Session:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="sessionCombo" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Class:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="classCombo" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Marks Obtained:" GridPane.rowIndex="5" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <Spinner fx:id="marksObtainedSpinner" GridPane.rowIndex="5" GridPane.columnIndex="1"
+                         styleClass="form-field" />
+
+                <Label text="Total Marks:" GridPane.rowIndex="6" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <Spinner fx:id="totalMarksSpinner" GridPane.rowIndex="6" GridPane.columnIndex="1"
+                         styleClass="form-field" />
+
+                <Label fx:id="gradeLabel" text="Grade: N/A" GridPane.rowIndex="7" GridPane.columnIndex="1"
+                       styleClass="form-label" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="createResultButton" text="Create Result" onAction="#handleCreateResult"
+                        styleClass="form-button" />
+                <Button fx:id="updateResultButton" text="Update Result" onAction="#handleUpdateResult"
+                        styleClass="form-button" />
+                <Button fx:id="deleteResultButton" text="Delete Result" onAction="#handleDeleteResult"
+                        styleClass="form-button delete-button" />
+                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
+            </children>
+        </HBox>
+
+        <!-- Results Table -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Results List" styleClass="table-title" />
+                <TableView fx:id="resultTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="studentNameCol" text="Student" prefWidth="180" />
+                        <TableColumn fx:id="subjectNameCol" text="Subject" prefWidth="180" />
+                        <TableColumn fx:id="termNameCol" text="Term" prefWidth="150" />
+                        <TableColumn fx:id="sessionNameCol" text="Session" prefWidth="120" />
+                        <TableColumn fx:id="marksCol" text="Marks" prefWidth="180" />
+                        <TableColumn fx:id="gradeCol" text="Grade" prefWidth="80" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>

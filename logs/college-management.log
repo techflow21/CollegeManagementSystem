@@ -1,0 +1,135 @@
+2025-09-28 04:09:21.499 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 04:09:21.934 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Default admin user created
+2025-09-28 04:09:22.016 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Sample subjects inserted
+2025-09-28 04:09:22.029 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Sample session inserted
+2025-09-28 04:09:22.029 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 04:09:22.820 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 04:09:56.362 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.service.UserService - Authentication failed for username: admin
+2025-09-28 04:09:56.364 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Login Failed - Invalid username or password
+2025-09-28 04:10:10.686 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 04:10:10.691 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 04:10:10.746 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Navigation Error - Could not load dashboard: 
+/C:/Users/ISIAKA/IdeaProjects/CollegeManagementSystem/target/classes/fxml/dashboard.fxml:59
+
+2025-09-28 04:23:23.305 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 04:23:23.310 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 04:23:24.107 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 04:23:38.180 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 04:23:38.183 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 04:23:38.254 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Navigation Error - Could not load dashboard: 
+/C:/Users/ISIAKA/IdeaProjects/CollegeManagementSystem/target/classes/fxml/dashboard.fxml:59
+
+2025-09-28 04:30:25.733 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 04:30:25.738 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 04:30:26.463 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 04:30:39.885 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 04:30:39.888 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 04:30:39.974 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Navigation Error - Could not load dashboard: 
+/C:/Users/ISIAKA/IdeaProjects/CollegeManagementSystem/target/classes/fxml/dashboard.fxml:58
+
+2025-09-28 04:39:51.463 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 04:39:51.467 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 04:39:52.185 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 04:40:08.151 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 04:40:08.154 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 04:40:08.260 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Navigation Error - Could not load dashboard: 
+/C:/Users/ISIAKA/IdeaProjects/CollegeManagementSystem/target/classes/fxml/dashboard.fxml
+
+2025-09-28 04:52:08.670 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 04:52:08.675 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 04:52:09.348 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 04:52:21.788 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 04:52:21.792 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 05:07:07.653 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 05:07:07.658 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 05:07:08.371 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 05:07:28.054 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 05:07:28.066 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 05:07:28.184 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Navigation Error - Could not load dashboard: 
+/C:/Users/ISIAKA/IdeaProjects/CollegeManagementSystem/target/classes/fxml/dashboard.fxml
+
+2025-09-28 05:29:28.584 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 05:29:28.588 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 05:29:29.296 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 05:29:48.550 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 05:29:48.563 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 05:31:59.299 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Business Error - Phone is not valid. Use E.164 format (e.g., +1234567890)
+2025-09-28 05:32:19.256 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Business Error - Please select a class
+2025-09-28 05:32:55.824 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-28 05:33:04.101 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 05:33:04.105 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 05:33:04.814 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 05:33:18.501 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 05:33:18.504 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 05:33:57.457 [JavaFX Application Thread] ERROR com.college.collegemanagementsystem.service.ClassService - Database error during class creation
+java.sql.SQLFeatureNotSupportedException: not implemented by SQLite JDBC driver
+	at org.xerial.sqlitejdbc@3.44.1.0/org.sqlite.jdbc3.JDBC3PreparedStatement.unsupported(JDBC3PreparedStatement.java:448) ~[sqlite-jdbc-3.44.1.0.jar:?]
+	at org.xerial.sqlitejdbc@3.44.1.0/org.sqlite.jdbc3.JDBC3Statement.getGeneratedKeys(JDBC3Statement.java:361) ~[sqlite-jdbc-3.44.1.0.jar:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.service.ClassService.createClass(ClassService.java:35) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.ClassController.handleCreateClass(ClassController.java:98) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$MethodHandler.invoke(FXMLLoader.java:1853) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$ControllerMethodEventHandler.handle(FXMLLoader.java:1726) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:49) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Node.fireEvent(Node.java:9026) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.controls/javafx.scene.control.Button.fire(Button.java:203) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.behavior.ButtonBehavior.mouseReleased(ButtonBehavior.java:207) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.inputmap.InputMap.handle(InputMap.java:274) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler$NormalEventHandlerRecord.handleBubblingEvent(CompositeEventHandler.java:247) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:80) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$MouseHandler.process(Scene.java:4061) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene.processMouseEvent(Scene.java:1947) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$ScenePeerListener.mouseEvent(Scene.java:2784) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:353) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:255) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.QuantumToolkit.runWithoutRenderLock(QuantumToolkit.java:424) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler.handleMouseEvent(GlassViewEventHandler.java:387) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.handleMouseEvent(View.java:573) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.notifyMouse(View.java:975) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication._runLoop(Native Method) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication.lambda$runLoop$0(WinApplication.java:168) [javafx-graphics-26-ea+7-win.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+2025-09-28 05:33:57.465 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Database Error - Failed to create class: Failed to create class
+2025-09-28 05:55:43.196 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-28 14:16:40.195 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 14:16:40.201 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 14:16:41.289 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 14:17:17.508 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 14:17:17.512 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 14:27:31.305 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged out
+2025-09-28 14:28:02.811 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 14:28:02.811 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 14:32:07.234 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 14:32:07.244 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 14:32:08.152 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 14:58:28.955 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped

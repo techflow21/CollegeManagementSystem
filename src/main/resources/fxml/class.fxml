@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.ClassController"
+      styleClass="form-container">
+    <children>
+        <Label text="Class Management" styleClass="form-title" />
+
+        <!-- Class Form -->
+        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Class Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextField fx:id="classNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           styleClass="form-field" />
+
+                <Label text="Class Code:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextField fx:id="classCodeField" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           styleClass="form-field" />
+
+                <Label text="Teacher:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="teacherCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="createClassButton" text="Create Class" onAction="#handleCreateClass"
+                        styleClass="form-button" />
+                <Button fx:id="updateClassButton" text="Update Class" onAction="#handleUpdateClass"
+                        styleClass="form-button" />
+                <Button fx:id="deleteClassButton" text="Delete Class" onAction="#handleDeleteClass"
+                        styleClass="form-button delete-button" />
+                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
+            </children>
+        </HBox>
+
+        <!-- Classes Table -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Classes List" styleClass="table-title" />
+                <TableView fx:id="classTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="classNameCol" text="Class Name" prefWidth="200" />
+                        <TableColumn fx:id="classCodeCol" text="Class Code" prefWidth="150" />
+                        <TableColumn fx:id="teacherNameCol" text="Teacher" prefWidth="200" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>

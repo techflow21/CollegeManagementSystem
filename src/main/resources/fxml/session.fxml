@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.SessionController"
+      styleClass="form-container">
+    <children>
+        <Label text="Session Management" styleClass="form-title" />
+
+        <!-- Session Form -->
+        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Session Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextField fx:id="sessionNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           styleClass="form-field" />
+
+                <Label text="Start Date:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <DatePicker fx:id="startDatePicker" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                            styleClass="form-field" />
+
+                <Label text="End Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <DatePicker fx:id="endDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                            styleClass="form-field" />
+
+                <Label text="Active:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <CheckBox fx:id="activeCheckBox" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="createSessionButton" text="Create Session" onAction="#handleCreateSession"
+                        styleClass="form-button" />
+                <Button fx:id="updateSessionButton" text="Update Session" onAction="#handleUpdateSession"
+                        styleClass="form-button" />
+                <Button fx:id="deleteSessionButton" text="Delete Session" onAction="#handleDeleteSession"
+                        styleClass="form-button delete-button" />
+                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
+            </children>
+        </HBox>
+
+        <!-- Sessions Table -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Sessions List" styleClass="table-title" />
+                <TableView fx:id="sessionTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="sessionNameCol" text="Session Name" prefWidth="200" />
+                        <TableColumn fx:id="startDateCol" text="Start Date" prefWidth="120" />
+                        <TableColumn fx:id="endDateCol" text="End Date" prefWidth="120" />
+                        <TableColumn fx:id="activeCol" text="Active" prefWidth="80" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>

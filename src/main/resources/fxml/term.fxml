@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.TermController"
+      styleClass="form-container">
+    <children>
+        <Label text="Term Management" styleClass="form-title" />
+
+        <!-- Term Form -->
+        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Term Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextField fx:id="termNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           styleClass="form-field" />
+
+                <Label text="Session:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="sessionCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Start Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <DatePicker fx:id="startDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                            styleClass="form-field" />
+
+                <Label text="End Date:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <DatePicker fx:id="endDatePicker" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                            styleClass="form-field" />
+
+                <Label text="Active:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <CheckBox fx:id="activeCheckBox" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="createTermButton" text="Create Term" onAction="#handleCreateTerm"
+                        styleClass="form-button" />
+                <Button fx:id="updateTermButton" text="Update Term" onAction="#handleUpdateTerm"
+                        styleClass="form-button" />
+                <Button fx:id="deleteTermButton" text="Delete Term" onAction="#handleDeleteTerm"
+                        styleClass="form-button delete-button" />
+                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
+            </children>
+        </HBox>
+
+        <!-- Terms Table -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Terms List" styleClass="table-title" />
+                <TableView fx:id="termTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="termNameCol" text="Term Name" prefWidth="150" />
+                        <TableColumn fx:id="sessionNameCol" text="Session" prefWidth="150" />
+                        <TableColumn fx:id="startDateCol" text="Start Date" prefWidth="120" />
+                        <TableColumn fx:id="endDateCol" text="End Date" prefWidth="120" />
+                        <TableColumn fx:id="activeCol" text="Active" prefWidth="80" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.ReportCardController"
+      styleClass="form-container">
+    <children>
+        <Label text="Report Card Generator" styleClass="form-title" />
+
+        <!-- Report Card Form -->
+        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Student:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="studentCombo" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Session:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="sessionCombo" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+
+                <Label text="Term:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <ComboBox fx:id="termCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                          styleClass="form-field" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="generateButton" text="Generate Report Card" onAction="#handleGenerateReportCard"
+                        styleClass="form-button" />
+                <Button text="Print Report Card" onAction="#handlePrintReportCard"
+                        styleClass="form-button" />
+            </children>
+        </HBox>
+
+        <!-- Report Card Display -->
+        <VBox fx:id="reportCardContainer" VBox.vgrow="ALWAYS"
+              style="-fx-padding: 20px; -fx-background-color: white; -fx-border-color: #ccc; -fx-border-width: 1px;">
+            <children>
+                <Label text="Generated report card will appear here"
+                       style="-fx-text-fill: #666; -fx-font-style: italic;" />
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>

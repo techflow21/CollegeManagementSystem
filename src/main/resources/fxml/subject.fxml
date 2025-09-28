@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.SubjectController"
+      styleClass="form-container">
+    <children>
+        <Label text="Subject Management" styleClass="form-title" />
+
+        <!-- Subject Form -->
+        <GridPane hgap="10" vgap="10" styleClass="form-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Subject Code:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextField fx:id="subjectCodeField" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                           styleClass="form-field" />
+
+                <Label text="Subject Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextField fx:id="subjectNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                           styleClass="form-field" />
+
+                <Label text="Description:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <TextArea fx:id="descriptionArea" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                          styleClass="form-field" prefHeight="80" />
+
+                <Label text="Credit Hours:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       styleClass="form-label" />
+                <Spinner fx:id="creditHoursSpinner" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                         styleClass="form-field" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="createSubjectButton" text="Create Subject" onAction="#handleCreateSubject"
+                        styleClass="form-button" />
+                <Button fx:id="updateSubjectButton" text="Update Subject" onAction="#handleUpdateSubject"
+                        styleClass="form-button" />
+                <Button fx:id="deleteSubjectButton" text="Delete Subject" onAction="#handleDeleteSubject"
+                        styleClass="form-button delete-button" />
+                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
+            </children>
+        </HBox>
+
+        <!-- Subjects Table -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Subjects List" styleClass="table-title" />
+                <TableView fx:id="subjectTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="subjectCodeCol" text="Subject Code" prefWidth="150" />
+                        <TableColumn fx:id="subjectNameCol" text="Subject Name" prefWidth="250" />
+                        <TableColumn fx:id="creditHoursCol" text="Credit Hours" prefWidth="120" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>
