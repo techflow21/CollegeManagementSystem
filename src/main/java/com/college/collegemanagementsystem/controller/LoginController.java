@@ -31,11 +31,7 @@ public class LoginController {
         try {
             // Authenticate user
             var user = userService.authenticate(username, password);
-
-            // Create session
             SessionManager.getInstance().login(user);
-
-            // Load dashboard
             loadDashboard();
         } catch (Exception e) {
             AlertUtil.showError("Login Failed", e.getMessage());
@@ -61,21 +57,17 @@ public class LoginController {
             // Load CSS files
             Scene scene = new Scene(root);
             URL styleCss = getClass().getResource("/styles/style.css");
-            //URL responsiveCss = getClass().getResource("/styles/responsive.css");
 
             if (styleCss != null) {
                 scene.getStylesheets().add(styleCss.toExternalForm());
             }
-//            if (responsiveCss != null) {
-//                scene.getStylesheets().add(responsiveCss.toExternalForm());
-//            }
 
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(scene);
             stage.setTitle("College Management System - Dashboard");
         } catch (IOException e) {
             AlertUtil.showError("Navigation Error", "Could not load dashboard: " + e.getMessage());
-            e.printStackTrace(); // This will show you the exact error in console
+            e.printStackTrace();
         }
     }
 }
