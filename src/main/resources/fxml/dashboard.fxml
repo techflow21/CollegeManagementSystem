@@ -2,7 +2,6 @@
 
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.chart.*?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
@@ -44,88 +43,10 @@
     </left>
 
     <center>
-        <ScrollPane fitToWidth="true">
+        <ScrollPane fitToWidth="true" fitToHeight="true">
             <content>
-                <VBox spacing="20" styleClass="dashboard-content">
-                    <children>
-                    <!-- Metric Area -->
-                        <HBox fx:id="metricsContainer" spacing="20" styleClass="metrics-container" alignment="CENTER">
-                            <!-- Metric cards will be added dynamically -->
-                        </HBox>
-
-                        <!-- Charts -->
-                        <HBox spacing="20" styleClass="charts-container">
-                            <children>
-                                <LineChart fx:id="enrollmentLineChart" title="Student Enrollment Trend"
-                                           prefWidth="500" prefHeight="300">
-                                    <xAxis>
-                                        <CategoryAxis label="Month" />
-                                    </xAxis>
-                                    <yAxis>
-                                        <NumberAxis label="Number of Students" />
-                                    </yAxis>
-                                </LineChart>
-                                <BarChart fx:id="performanceBarChart" title="Average Performance by Subject"
-                                          prefWidth="500" prefHeight="300">
-                                    <xAxis>
-                                        <CategoryAxis label="Subject" />
-                                    </xAxis>
-                                    <yAxis>
-                                        <NumberAxis label="Average Score (%)" />
-                                    </yAxis>
-                                </BarChart>
-                            </children>
-                        </HBox>
-
-                        <!-- Students Table -->
-                        <VBox spacing="10">
-                            <children>
-                                <HBox spacing="10" alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label text="Recent Students" styleClass="table-title" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <TextField fx:id="studentSearchField" promptText="Search students..."
-                                                   styleClass="search-field" />
-                                    </children>
-                                </HBox>
-                                <TableView fx:id="recentStudentsTable" prefHeight="250">
-                                    <columns>
-                                        <TableColumn fx:id="studentIdCol" text="Student ID" prefWidth="120" />
-                                        <TableColumn fx:id="studentNameCol" text="Student Name" prefWidth="180" />
-                                        <TableColumn fx:id="classNameCol" text="Class" prefWidth="150" />
-                                        <TableColumn fx:id="enrollmentDateCol" text="Enrollment Date" prefWidth="150" />
-                                    </columns>
-                                </TableView>
-                                <Pagination fx:id="studentPagination" maxPageIndicatorCount="5" />
-                            </children>
-                        </VBox>
-
-                        <!-- Teachers Table -->
-                        <VBox spacing="10">
-                            <children>
-                                <HBox spacing="10" alignment="CENTER_LEFT">
-                                    <children>
-                                        <Label text="Recent Teachers" styleClass="table-title" />
-                                        <Region HBox.hgrow="ALWAYS" />
-                                        <TextField fx:id="teacherSearchField" promptText="Search teachers..."
-                                                   styleClass="search-field" />
-                                    </children>
-                                </HBox>
-                                <TableView fx:id="recentTeachersTable" prefHeight="250">
-                                    <columns>
-                                        <TableColumn fx:id="teacherIdCol" text="Teacher ID" prefWidth="120" />
-                                        <TableColumn fx:id="teacherNameCol" text="Teacher Name" prefWidth="180" />
-                                        <TableColumn fx:id="subjectCol" text="Subject" prefWidth="180" />
-                                        <TableColumn fx:id="hireDateCol" text="Hire Date" prefWidth="150" />
-                                    </columns>
-                                </TableView>
-                                <Pagination fx:id="teacherPagination" maxPageIndicatorCount="5" />
-                            </children>
-                        </VBox>
-                    </children>
-                    <padding>
-                        <Insets top="20" bottom="20" left="20" right="20" />
-                    </padding>
+                <VBox fx:id="mainContentArea" spacing="20" styleClass="dashboard-content">
+                    <!-- Dashboard content will be loaded here dynamically -->
                 </VBox>
             </content>
         </ScrollPane>

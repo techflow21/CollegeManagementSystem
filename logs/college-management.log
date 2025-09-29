@@ -757,3 +757,92 @@ java.lang.NullPointerException: Cannot invoke "java.net.URL.toExternalForm()" be
 2025-09-28 22:37:21.354 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
 2025-09-28 22:37:22.028 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
 2025-09-28 22:39:16.065 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-28 23:10:44.582 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 23:10:44.594 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 23:10:45.510 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 23:11:06.921 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 23:11:06.923 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-28 23:17:13.005 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.SubjectService - Subject Social Studies created successfully
+2025-09-28 23:17:13.007 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Subject created successfully!
+2025-09-28 23:17:52.619 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-28 23:18:03.175 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-28 23:18:03.180 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-28 23:18:04.072 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-28 23:43:03.308 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-28 23:43:03.312 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 00:18:03.268 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - Session expired for user admin
+2025-09-29 00:37:50.273 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 00:37:50.278 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 00:37:51.187 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 00:38:04.995 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 00:38:04.999 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 00:40:31.488 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged out
+2025-09-29 00:40:54.136 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 00:40:54.136 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 00:43:39.509 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.StudentService - Student S2025003 created successfully
+2025-09-29 00:43:39.510 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Student created successfully!
+2025-09-29 00:45:39.917 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-09-29 00:45:39.918 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result created successfully!
+2025-09-29 00:46:20.581 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-09-29 00:46:20.582 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result created successfully!
+2025-09-29 00:47:03.122 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged out
+2025-09-29 00:47:15.295 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 00:47:15.295 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 00:51:13.322 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged out
+2025-09-29 00:51:23.959 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 00:51:23.960 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 00:53:07.076 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Validation Error - Please select student, session, and term
+2025-09-29 01:23:04.999 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - Session expired for user admin
+2025-09-29 01:46:24.236 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 01:46:24.244 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 01:46:24.957 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 01:46:40.898 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 01:46:40.901 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 01:46:41.005 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Navigation Error - Could not load dashboard: 
+/C:/Users/ISIAKA/IdeaProjects/CollegeManagementSystem/target/classes/fxml/dashboard.fxml
+
+2025-09-29 01:56:11.569 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 01:56:11.574 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 01:56:12.287 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 01:56:24.360 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 01:56:24.363 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 01:57:54.264 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-29 02:49:58.422 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 02:49:58.434 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 02:49:59.338 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 02:50:11.453 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 02:50:11.458 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 02:52:41.281 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged out
+2025-09-29 02:53:04.882 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User ict authenticated successfully
+2025-09-29 02:53:04.882 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User ict logged in
+2025-09-29 02:58:19.845 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 02:58:19.855 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 02:58:21.024 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 02:58:36.004 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 02:58:36.009 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 03:02:22.524 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 03:02:22.536 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 03:02:23.421 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 03:02:36.772 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 03:02:36.777 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 03:07:15.979 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 03:07:15.985 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 03:07:16.846 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 03:09:19.891 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 03:09:19.899 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 03:09:20.817 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 03:09:32.505 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 03:09:32.510 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 03:10:00.817 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 03:10:00.823 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 03:10:01.829 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 03:10:13.585 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 03:10:13.588 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 03:10:22.748 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-09-29 03:10:51.668 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-09-29 03:10:51.674 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-09-29 03:10:52.513 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-09-29 03:11:03.662 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-09-29 03:11:03.665 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-09-29 03:12:29.855 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged out
+2025-09-29 03:13:36.906 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped

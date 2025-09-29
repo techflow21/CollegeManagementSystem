@@ -33,7 +33,7 @@
 }
 
 .login-button {
-    -fx-pref-width: 250px;
+    -fx-pref-width: 300px;
     -fx-pref-height: 45px;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
@@ -43,12 +43,12 @@
 }
 
 .login-button:hover {
-    -fx-background-color: #0d1a4a;
+    -fx-background-color: #0d1a4d;
 }
 
 .exit-button {
     -fx-background-color: #b21f1f;
-    -fx-pref-width: 250px;
+    -fx-pref-width: 300px;
     -fx-pref-height: 45px;
     -fx-font-size: 16px;
     -fx-font-weight: bold;
@@ -100,6 +100,7 @@
     -fx-background-color: #f8f9fa;
     -fx-border-color: #e9ecef;
     -fx-border-width: 0 1px 0 0;
+    -fx-max-width: 200px;
 }
 
 .menu-button {
@@ -122,10 +123,11 @@
 /* Metrics */
 .metrics-container {
     -fx-alignment: CENTER;
+    -fx-padding: 20px 0 20px 0;
 }
 
 .metric-card {
-    -fx-pref-width: 200px;
+    -fx-pref-width: 220px;
     -fx-pref-height: 120px;
     -fx-background-color: white;
     -fx-background-radius: 10;
@@ -190,6 +192,7 @@
 /* Charts */
 .charts-container {
     -fx-alignment: CENTER;
+    -fx-padding: 20px 0 20px 0;
 }
 
 .chart-title {
@@ -215,6 +218,7 @@
     -fx-border-color: #e9ecef;
     -fx-border-width: 1px;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 3, 0, 0, 0);
+    -fx-pref-height: 250px;
 }
 
 .table-column {
@@ -306,307 +310,38 @@
 .button-container {
     -fx-spacing: 10px;
     -fx-alignment: CENTER;
-}/* src/main/resources/styles/style.css */
- .root {
-     -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
-     -fx-font-size: 14px;
- }
+}
 
- /* Login Screen */
- .login-container {
-     -fx-padding: 40px;
-     -fx-spacing: 20px;
-     -fx-alignment: CENTER;
-     -fx-background-color: linear-gradient(to bottom, #1a2a6c, #b21f1f, #1a2a6c);
- }
+/* Responsive Design - Using JavaFX Layout Constraints */
+/* Small screens - handled by layout containers automatically */
+/* Medium and large screens - handled by HBox/VBox with proper constraints */
 
- .login-title {
-     -fx-font-size: 28px;
-     -fx-font-weight: bold;
-     -fx-text-fill: white;
-     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2);
- }
+/* ScrollPane styling */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
 
- .login-form {
-     -fx-padding: 30px;
-     -fx-spacing: 15px;
-     -fx-background-color: rgba(255, 255, 255, 0.9);
-     -fx-background-radius: 10;
-     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 0);
- }
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
 
- .login-field {
-     -fx-pref-width: 300px;
-     -fx-pref-height: 40px;
-     -fx-font-size: 16px;
- }
+/* Dashboard content area */
+.dashboard-content {
+    -fx-padding: 20px;
+    -fx-spacing: 20px;
+    -fx-background-color: white;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 0);
+}
 
- .login-button {
-     -fx-pref-width: 300px;
-     -fx-pref-height: 45px;
-     -fx-font-size: 16px;
-     -fx-font-weight: bold;
-     -fx-background-color: #1a2a6c;
-     -fx-text-fill: white;
-     -fx-background-radius: 5;
- }
+/* Ensure content doesn't get cut off on resize */
+.scroll-pane .content {
+    -fx-min-width: 800px;
+}
 
- .login-button:hover {
-     -fx-background-color: #0d1a4d;
- }
-
- .exit-button {
-     -fx-background-color: #b21f1f;
- }
-
- .exit-button:hover {
-     -fx-background-color: #8a1919;
- }
-
- /* Dashboard */
- .dashboard-container {
-     -fx-padding: 20px;
-     -fx-spacing: 20px;
- }
-
- .welcome-label {
-     -fx-font-size: 24px;
-     -fx-font-weight: bold;
-     -fx-text-fill: #1a2a6c;
- }
-
- .header {
-     -fx-background-color: #1a2a6c;
-     -fx-background-radius: 0 0 10 0;
-     -fx-padding: 10px;
- }
-
- .refresh-button, .logout-button {
-     -fx-pref-width: 100px;
-     -fx-pref-height: 35px;
-     -fx-font-weight: bold;
-     -fx-background-color: #0d1a4d;
-     -fx-text-fill: white;
- }
-
- .logout-button {
-     -fx-background-color: #b21f1f;
- }
-
- .logout-button:hover {
-     -fx-background-color: #8a1919;
- }
-
- .menu-container {
-     -fx-spacing: 10px;
-     -fx-padding: 20px;
-     -fx-background-color: #f8f9fa;
-     -fx-border-color: #e9ecef;
-     -fx-border-width: 0 1px 0 0;
- }
-
- .menu-button {
-     -fx-pref-width: 180px;
-     -fx-pref-height: 45px;
-     -fx-font-size: 14px;
-     -fx-background-color: #1a2a6c;
-     -fx-text-fill: white;
-     -fx-background-radius: 5;
- }
-
- .menu-button:hover {
-     -fx-background-color: #0d1a4d;
- }
-
- .menu-button:pressed {
-     -fx-background-color: #0a153a;
- }
-
- /* Metrics */
- .metrics-container {
-     -fx-alignment: CENTER;
- }
-
- .metric-card {
-     -fx-pref-width: 200px;
-     -fx-pref-height: 120px;
-     -fx-background-color: white;
-     -fx-background-radius: 10;
-     -fx-padding: 20px;
-     -fx-alignment: CENTER;
-     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 0);
-     -fx-border-width: 0;
- }
-
- .metric-card:hover {
-     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 0);
- }
-
- .students-icon {
-     -fx-border-left-color: #4e73df;
-     -fx-border-left-width: 4px;
- }
-
- .teachers-icon {
-     -fx-border-left-color: #1cc88a;
-     -fx-border-left-width: 4px;
- }
-
- .subjects-icon {
-     -fx-border-left-color: #36b9cc;
-     -fx-border-left-width: 4px;
- }
-
- .sessions-icon {
-     -fx-border-left-color: #f6c23e;
-     -fx-border-left-width: 4px;
- }
-
- .metric-title {
-     -fx-font-size: 14px;
-     -fx-text-fill: #858796;
-     -fx-font-weight: normal;
- }
-
- .metric-value {
-     -fx-font-size: 24px;
-     -fx-font-weight: bold;
-     -fx-text-fill: #4e73df;
- }
-
- .students-icon .metric-value {
-     -fx-text-fill: #4e73df;
- }
-
- .teachers-icon .metric-value {
-     -fx-text-fill: #1cc88a;
- }
-
- .subjects-icon .metric-value {
-     -fx-text-fill: #36b9cc;
- }
-
- .sessions-icon .metric-value {
-     -fx-text-fill: #f6c23e;
- }
-
- /* Charts */
- .charts-container {
-     -fx-alignment: CENTER;
- }
-
- .chart-title {
-     -fx-font-size: 16px;
-     -fx-font-weight: bold;
-     -fx-text-fill: #1a2a6c;
- }
-
- /* Tables */
- .table-title {
-     -fx-font-size: 18px;
-     -fx-font-weight: bold;
-     -fx-text-fill: #1a2a6c;
- }
-
- .search-field {
-     -fx-pref-width: 250px;
-     -fx-pref-height: 30px;
- }
-
- .table-view {
-     -fx-background-color: white;
-     -fx-border-color: #e9ecef;
-     -fx-border-width: 1px;
-     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 3, 0, 0, 0);
- }
-
- .table-column {
-     -fx-alignment: CENTER_LEFT;
-     -fx-padding: 5px;
- }
-
- .table-row-cell:even {
-     -fx-background-color: #f8f9fa;
- }
-
- .table-row-cell:odd {
-     -fx-background-color: white;
- }
-
- .table-row-cell:selected {
-     -fx-background-color: #e6f0ff;
- }
-
- .pagination {
-     -fx-padding: 10px 0 0 0;
- }
-
- .pagination-control {
-     -fx-spacing: 5px;
- }
-
- .pagination-button {
-     -fx-pref-width: 30px;
-     -fx-pref-height: 30px;
-     -fx-background-color: white;
-     -fx-border-color: #ddd;
-     -fx-border-width: 1px;
- }
-
- .pagination-button:selected {
-     -fx-background-color: #1a2a6c;
-     -fx-text-fill: white;
- }
-
- /* Form Styles */
- .form-container {
-     -fx-padding: 20px;
-     -fx-spacing: 15px;
- }
-
- .form-title {
-     -fx-font-size: 22px;
-     -fx-font-weight: bold;
-     -fx-text-fill: #1a2a6c;
-     -fx-alignment: CENTER;
- }
-
- .form-grid {
-     -fx-hgap: 10px;
-     -fx-vgap: 10px;
- }
-
- .form-label {
-     -fx-min-width: 120px;
-     -fx-font-weight: bold;
- }
-
- .form-field {
-     -fx-pref-width: 250px;
-     -fx-pref-height: 35px;
- }
-
- .form-button {
-     -fx-pref-width: 120px;
-     -fx-pref-height: 35px;
-     -fx-font-weight: bold;
-     -fx-background-color: #1a2a6c;
-     -fx-text-fill: white;
- }
-
- .form-button:hover {
-     -fx-background-color: #0d1a4d;
- }
-
- .delete-button {
-     -fx-background-color: #b21f1f;
- }
-
- .delete-button:hover {
-     -fx-background-color: #8a1919;
- }
-
- .button-container {
-     -fx-spacing: 10px;
-     -fx-alignment: CENTER;
- }
+/* High DPI support */
+.root {
+    -fx-font-smoothing-type: lcd;
+}
