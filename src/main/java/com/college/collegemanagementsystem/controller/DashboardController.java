@@ -20,6 +20,8 @@ import javafx.scene.chart.LineChart;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
@@ -87,6 +89,8 @@ public class DashboardController {
     // Logo and fallback
     @FXML
     private Rectangle fallbackLogo;
+    @FXML
+    private ImageView logoImageView;
 
     private StudentService studentService = new StudentService();
     private InstructorService instructorService = new InstructorService();
@@ -113,14 +117,24 @@ public class DashboardController {
         try {
             URL logoUrl = getClass().getResource("/images/logo.png");
             if (logoUrl != null) {
-                // Logo exists, but we'll keep the fallback visible for now
-                // You can add ImageView if you want to support actual logo files
-                fallbackLogo.setVisible(true);
+                Image logoImage = new Image(logoUrl.toExternalForm());
+                if (logoImage.getException() == null) {
+                    logoImageView.setImage(logoImage);
+                    logoImageView.setVisible(true);
+                    fallbackLogo.setVisible(false);
+                } else {
+                    // Logo file exists but is corrupted
+                    logoImageView.setVisible(false);
+                    fallbackLogo.setVisible(true);
+                }
             } else {
+                // Logo file doesn't exist
+                logoImageView.setVisible(false);
                 fallbackLogo.setVisible(true);
             }
         } catch (Exception e) {
-            logger.warn("Could not load logo", e);
+            logger.warn("Could not load logo image", e);
+            logoImageView.setVisible(false);
             fallbackLogo.setVisible(true);
         }
     }
@@ -132,8 +146,8 @@ public class DashboardController {
                 Screen screen = Screen.getPrimary();
                 javafx.geometry.Rectangle2D bounds = screen.getVisualBounds();
 
-                double windowWidth = bounds.getWidth() * 0.90;
-                double windowHeight = bounds.getHeight() * 0.92;
+                double windowWidth = bounds.getWidth() * 0.80;
+                double windowHeight = bounds.getHeight() * 0.90;
 
                 stage.setMinWidth(1100);
                 stage.setMinHeight(750);
@@ -201,7 +215,7 @@ public class DashboardController {
             mainContentArea.getChildren().clear();
             mainContentArea.getChildren().add(viewContent);
 
-            updateWindowTitle("College Management System - " + viewName.replace("-", " "));
+            updateWindowTitle("College Management System - " + viewName.toUpperCase().replace("-", " "));
 
         } catch (IOException e) {
             logger.error("Error loading view: {}", viewName, e);

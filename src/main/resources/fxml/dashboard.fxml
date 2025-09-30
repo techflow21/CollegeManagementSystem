@@ -5,6 +5,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.geometry.Insets?>
 
+<?import javafx.scene.image.ImageView?>
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.college.collegemanagementsystem.controller.DashboardController">
     <top>
@@ -17,8 +18,12 @@
                             <children>
                                 <StackPane>
                                     <children>
-                                        <Rectangle fx:id="fallbackLogo" width="32" height="32"
-                                                   fill="#4e73df" arcWidth="8" arcHeight="8" />
+                                        <!-- Primary logo -->
+                                        <ImageView fitWidth="32" fitHeight="32" preserveRatio="true"
+                                                   visible="false" fx:id="logoImageView" />
+                                        <!-- Fallback colored rectangle -->
+                                        <Rectangle width="32" height="32" fill="#4e73df" arcWidth="8" arcHeight="8"
+                                                   fx:id="fallbackLogo" />
                                     </children>
                                 </StackPane>
                                 <Label text="College Management System" styleClass="app-title" />
