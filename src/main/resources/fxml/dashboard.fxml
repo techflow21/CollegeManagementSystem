@@ -2,6 +2,7 @@
 
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
@@ -9,27 +10,33 @@
     <top>
         <VBox styleClass="header">
             <children>
-                <HBox alignment="CENTER" spacing="20">
+                <HBox alignment="CENTER_LEFT" spacing="15">
                     <children>
-                        <Label fx:id="welcomeLabel" styleClass="welcome-label" />
+                        <!-- Logo and Title Container -->
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <children>
+                                <StackPane>
+                                    <children>
+                                        <Rectangle fx:id="fallbackLogo" width="32" height="32"
+                                                   fill="#4e73df" arcWidth="8" arcHeight="8" />
+                                    </children>
+                                </StackPane>
+                                <Label text="College Management System" styleClass="app-title" />
+                            </children>
+                        </HBox>
+
                         <Region HBox.hgrow="ALWAYS" />
-                        <Button text="Refresh" onAction="#handleRefresh" styleClass="refresh-button" />
-                        <Button text="Logout" onAction="#handleLogout" styleClass="logout-button" />
+
+                        <!-- Refresh and Logout Buttons -->
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <children>
+                                <Button text="Refresh" onAction="#handleRefresh" styleClass="refresh-button" />
+                                <Button text="Logout" onAction="#handleLogout" styleClass="logout-button" />
+                            </children>
+                        </HBox>
                     </children>
                     <padding>
                         <Insets top="10" bottom="10" left="20" right="20" />
-                    </padding>
-                </HBox>
-                <HBox spacing="10" alignment="CENTER_LEFT">
-                    <children>
-                        <Label text="Date Range:" />
-                        <DatePicker fx:id="startDatePicker" />
-                        <Label text="to" />
-                        <DatePicker fx:id="endDatePicker" />
-                        <Region HBox.hgrow="ALWAYS" />
-                    </children>
-                    <padding>
-                        <Insets left="20" right="20" bottom="10" />
                     </padding>
                 </HBox>
             </children>
@@ -45,7 +52,7 @@
     <center>
         <ScrollPane fitToWidth="true" fitToHeight="true">
             <content>
-                <VBox fx:id="mainContentArea" spacing="20" styleClass="dashboard-content">
+                <VBox fx:id="mainContentArea" spacing="25" styleClass="dashboard-content">
                     <!-- Dashboard content will be loaded here dynamically -->
                 </VBox>
             </content>

@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Instructor {
     private SimpleIntegerProperty id;
@@ -17,7 +18,7 @@ public class Instructor {
     private SimpleStringProperty email;
     private SimpleIntegerProperty subjectId;
     private SimpleStringProperty subjectName;
-    private SimpleStringProperty createdAt;
+    private SimpleObjectProperty<LocalDateTime> createdAt;
 
     public Instructor() {
         this.id = new SimpleIntegerProperty();
@@ -31,7 +32,7 @@ public class Instructor {
         this.email = new SimpleStringProperty();
         this.subjectId = new SimpleIntegerProperty();
         this.subjectName = new SimpleStringProperty();
-        this.createdAt = new SimpleStringProperty();
+        this.createdAt = new SimpleObjectProperty<>();
     }
 
     // Getters and Setters
@@ -79,9 +80,9 @@ public class Instructor {
     public void setSubjectName(String subjectName) { this.subjectName.set(subjectName); }
     public SimpleStringProperty subjectNameProperty() { return subjectName; }
 
-    public String getCreatedAt() { return createdAt.get(); }
-    public void setCreatedAt(String createdAt) { this.createdAt.set(createdAt); }
-    public SimpleStringProperty createdAtProperty() { return createdAt; }
+    public LocalDateTime getCreatedAt() { return createdAt.get(); }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt.set(createdAt); }
+    public SimpleObjectProperty<LocalDateTime> createdAtProperty() { return createdAt; }
 
     @Override
     public String toString() {

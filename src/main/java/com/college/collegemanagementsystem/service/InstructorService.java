@@ -266,7 +266,7 @@ public class InstructorService {
         teacher.setEmail(rs.getString("email"));
         teacher.setSubjectId(rs.getInt("subject_id"));
         teacher.setSubjectName(rs.getString("subject_name"));
-        teacher.setCreatedAt(rs.getString("created_at"));
+        teacher.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
         return teacher;
     }
 
