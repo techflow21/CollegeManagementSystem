@@ -11,19 +11,56 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-
+import javafx.fxml.Initializable;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ResourceBundle;
 
-public class LoginController {
+public class LoginController implements Initializable {
     @FXML
     private TextField usernameField;
     @FXML
     private PasswordField passwordField;
 
+    @FXML
+    private ImageView schLogoView;
+
     private final UserService userService = new UserService();
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        loadLogoSafely();
+    }
+
+    private void loadLogoSafely() {
+        try {
+            URL logoUrl = getClass().getResource("/images/schlogo.png");
+            if (logoUrl != null) {
+                Image logoImage = new Image(logoUrl.toExternalForm(), 178, 178, true, true);
+                if (logoImage.getException() == null) {
+                    schLogoView.setImage(logoImage);
+                    schLogoView.setVisible(true);
+                    schLogoView.setPreserveRatio(true);
+                    schLogoView.setFitWidth(178);
+                    schLogoView.setFitHeight(178);
+                } else {
+                    // Logo file exists but is corrupted
+                    schLogoView.setVisible(false);
+                }
+            } else {
+                // Logo file doesn't exist
+                schLogoView.setVisible(false);
+            }
+        } catch (Exception e) {
+            // Handle any exception during logo loading
+            schLogoView.setVisible(false);
+        }
+    }
+
 
     @FXML
     protected void handleLogin(ActionEvent event) {
@@ -70,11 +107,17 @@ public class LoginController {
             // Set window size to match dashboard (85% width, 90% height of screen)
             Screen screen = Screen.getPrimary();
             javafx.geometry.Rectangle2D bounds = screen.getVisualBounds();
-            double windowWidth = bounds.getWidth() * 0.75;
+            /*double windowWidth = bounds.getWidth() * 0.75;
             double windowHeight = bounds.getHeight() * 0.90;
 
             stage.setMinWidth(800);
-            stage.setMinHeight(700);
+            stage.setMinHeight(700);*/
+
+            double windowWidth = bounds.getWidth() * 0.80;
+            double windowHeight = bounds.getHeight() * 0.90;
+
+            stage.setMinWidth(1100);
+            stage.setMinHeight(750);
             stage.setWidth(windowWidth);
             stage.setHeight(windowHeight);
 

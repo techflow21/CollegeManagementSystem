@@ -163,7 +163,7 @@ public class DashboardController {
                     Stage stage = (Stage) menuContainer.getScene().getWindow();
                     stage.setMinWidth(1100);
                     stage.setMinHeight(750);
-                    stage.setWidth(1300);
+                    stage.setWidth(1200);
                     stage.setHeight(850);
                 } catch (Exception ex) {
                     logger.warn("Could not set fallback window size", ex);

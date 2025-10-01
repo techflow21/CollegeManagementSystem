@@ -2,30 +2,49 @@
 
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
 
-<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.college.collegemanagementsystem.controller.LoginController"
-      styleClass="login-container">
-    <children>
-        <Label text="College Management System" styleClass="login-title" />
-        <VBox styleClass="login-form">
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.college.collegemanagementsystem.controller.LoginController"
+            styleClass="login-container">
+
+    <!-- Left Side: Image -->
+    <left>
+        <StackPane styleClass="login-image-container">
             <children>
-                <Label text="Username:" />
-                <TextField fx:id="usernameField" styleClass="login-field" />
-                <Label text="Password:" />
-                <PasswordField fx:id="passwordField" styleClass="login-field" />
-
-                <HBox spacing="15" alignment="CENTER">
-                    <children>
-                        <Button text="Login" onAction="#handleLogin" styleClass="login-button" />
-                        <Button text="Exit" onAction="#handleExit" styleClass="exit-button" />
-                    </children>
-                </HBox>
+                <ImageView fitWidth="400" fitHeight="400" preserveRatio="true"
+                           visible="false" fx:id="schLogoView" />
             </children>
-            <padding>
-                <Insets top="25" bottom="25" left="30" right="30" />
-            </padding>
+        </StackPane>
+    </left>
+
+    <!-- Right Side: Login Form -->
+    <center>
+        <VBox alignment="CENTER" spacing="30" styleClass="login-form-container">
+            <children>
+                <VBox alignment="CENTER" spacing="25" styleClass="login-form">
+                    <children>
+                        <Label text="Welcome Back!" styleClass="login-welcome" />
+
+                        <VBox spacing="12" styleClass="login-fields">
+                            <children>
+                                <Label text="Username:" styleClass="login-label" />
+                                <TextField fx:id="usernameField" styleClass="login-field" />
+
+                                <Label text="Password:" styleClass="login-label" />
+                                <PasswordField fx:id="passwordField" styleClass="login-field" />
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="20" alignment="CENTER">
+                            <children>
+                                <Button text="Login" onAction="#handleLogin" styleClass="login-button" />
+                                <Button text="Exit" onAction="#handleExit" styleClass="exit-button" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
         </VBox>
-    </children>
-</VBox>
+    </center>
+</BorderPane>
