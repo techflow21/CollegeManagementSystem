@@ -116,7 +116,7 @@ public class LoginController implements Initializable {
             double windowWidth = bounds.getWidth() * 0.80;
             double windowHeight = bounds.getHeight() * 0.90;
 
-            stage.setMinWidth(1100);
+            stage.setMinWidth(1200);
             stage.setMinHeight(750);
             stage.setWidth(windowWidth);
             stage.setHeight(windowHeight);
