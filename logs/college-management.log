@@ -3137,3 +3137,4 @@ java.lang.NullPointerException: Cannot invoke "javafx.scene.Scene.getWindow()" b
 2025-10-02 00:01:55.807 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
 2025-10-02 00:01:55.812 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
 2025-10-02 00:01:56.679 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-02 00:02:30.927 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
