@@ -3216,3 +3216,169 @@ java.lang.NullPointerException: Cannot invoke "javafx.scene.Scene.getWindow()" b
 2025-10-02 15:47:06.901 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result created successfully!
 2025-10-02 15:48:46.780 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
 2025-10-02 15:48:46.781 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result created successfully!
+2025-10-03 12:53:55.337 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-10-03 12:53:55.342 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-10-03 12:53:56.260 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-03 12:54:09.883 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-10-03 12:54:09.887 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-10-03 12:54:10.048 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.controller.DashboardController - Could not update window title
+java.lang.NullPointerException: Cannot invoke "javafx.scene.Scene.getWindow()" because the return value of "javafx.scene.layout.VBox.getScene()" is null
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.updateWindowTitle(DashboardController.java:725) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.showDashboardContent(DashboardController.java:245) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.initialize(DashboardController.java:113) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2688) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2563) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531) [javafx-fxml-21.0.1-win.jar:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.LoginController.loadDashboard(LoginController.java:97) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.LoginController.handleLogin(LoginController.java:78) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$MethodHandler.invoke(FXMLLoader.java:1853) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$ControllerMethodEventHandler.handle(FXMLLoader.java:1726) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:49) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Node.fireEvent(Node.java:9026) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.controls/javafx.scene.control.Button.fire(Button.java:203) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.behavior.ButtonBehavior.mouseReleased(ButtonBehavior.java:207) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.inputmap.InputMap.handle(InputMap.java:274) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler$NormalEventHandlerRecord.handleBubblingEvent(CompositeEventHandler.java:247) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:80) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$MouseHandler.process(Scene.java:4061) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene.processMouseEvent(Scene.java:1947) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$ScenePeerListener.mouseEvent(Scene.java:2784) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:353) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:255) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.QuantumToolkit.runWithoutRenderLock(QuantumToolkit.java:424) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler.handleMouseEvent(GlassViewEventHandler.java:387) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.handleMouseEvent(View.java:573) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.notifyMouse(View.java:975) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication._runLoop(Native Method) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication.lambda$runLoop$0(WinApplication.java:168) [javafx-graphics-26-ea+7-win.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+2025-10-03 13:01:23.283 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.StudentService - Student S20250006 updated successfully
+2025-10-03 13:01:23.286 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Student updated successfully!
+2025-10-03 13:12:16.360 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped
+2025-10-03 13:12:31.388 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-10-03 13:12:31.397 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-10-03 13:12:32.415 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-03 13:12:44.272 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-10-03 13:12:44.276 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-10-03 13:12:44.487 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.controller.DashboardController - Could not update window title
+java.lang.NullPointerException: Cannot invoke "javafx.scene.Scene.getWindow()" because the return value of "javafx.scene.layout.VBox.getScene()" is null
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.updateWindowTitle(DashboardController.java:725) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.showDashboardContent(DashboardController.java:245) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.initialize(DashboardController.java:113) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2688) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2563) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531) [javafx-fxml-21.0.1-win.jar:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.LoginController.loadDashboard(LoginController.java:97) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.LoginController.handleLogin(LoginController.java:78) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$MethodHandler.invoke(FXMLLoader.java:1853) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$ControllerMethodEventHandler.handle(FXMLLoader.java:1726) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:49) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Node.fireEvent(Node.java:9026) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.controls/javafx.scene.control.Button.fire(Button.java:203) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.behavior.ButtonBehavior.mouseReleased(ButtonBehavior.java:207) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.inputmap.InputMap.handle(InputMap.java:274) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler$NormalEventHandlerRecord.handleBubblingEvent(CompositeEventHandler.java:247) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:80) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$MouseHandler.process(Scene.java:4061) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene.processMouseEvent(Scene.java:1947) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$ScenePeerListener.mouseEvent(Scene.java:2784) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:353) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:255) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.QuantumToolkit.runWithoutRenderLock(QuantumToolkit.java:424) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler.handleMouseEvent(GlassViewEventHandler.java:387) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.handleMouseEvent(View.java:573) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.notifyMouse(View.java:975) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication._runLoop(Native Method) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication.lambda$runLoop$0(WinApplication.java:168) [javafx-graphics-26-ea+7-win.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+2025-10-03 13:13:15.665 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Selection Error - Please select a student to view details
+2025-10-03 13:35:33.853 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-10-03 13:35:33.858 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-10-03 13:35:34.850 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-03 13:35:45.300 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-10-03 13:35:45.306 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-10-03 15:42:04.350 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - Session expired for user admin
+2025-10-03 15:47:06.980 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Selection Error - Please select a student to view details
+2025-10-03 15:47:14.389 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Business Error - Student ID cannot be empty
+2025-10-03 19:37:50.695 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-10-03 19:37:50.701 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-10-03 19:37:51.932 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-03 19:38:08.102 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-10-03 19:38:08.106 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-10-03 19:38:31.278 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application stopped

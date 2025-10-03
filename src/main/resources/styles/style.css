@@ -253,3 +253,146 @@
     -fx-font-size: 14px;
     -fx-font-smoothing-type: lcd;
 }
+
+/* Camera styles */
+/* Student Details Styles */
+.image-section {
+    -fx-padding: 20px 0 30px 0;
+    -fx-alignment: CENTER;
+}
+
+.student-image {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 0);
+    -fx-background-radius: 75px;
+    -fx-border-radius: 75px;
+}
+
+/* Enhanced form styles for details */
+.form-container {
+    -fx-padding: 25px;
+    -fx-spacing: 20px;
+    -fx-background-color: #f8f9fa;
+    -fx-border-radius: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.form-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a2a6c;
+    -fx-alignment: CENTER;
+    -fx-padding: 0 0 20px 0;
+}
+
+.form-grid {
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+    -fx-padding: 0 20px;
+}
+
+.form-label {
+    -fx-min-width: 140px;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: #495057;
+}
+
+.form-field {
+    -fx-pref-width: 300px;
+    -fx-pref-height: 45px;
+    -fx-font-size: 15px;
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-padding: 5px 12px;
+}
+
+.form-field:focused {
+    -fx-border-color: #1a2a6c;
+    -fx-border-width: 2px;
+}
+
+.form-button {
+    -fx-pref-width: 140px;
+    -fx-pref-height: 42px;
+    -fx-font-weight: bold;
+    -fx-background-color: #1a2a6c;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+}
+
+.form-button:hover {
+    -fx-background-color: #0d1a4d;
+}
+
+.delete-button {
+    -fx-background-color: #b21f1f;
+}
+
+.delete-button:hover {
+    -fx-background-color: #8a1919;
+}
+
+.button-container {
+    -fx-spacing: 15px;
+    -fx-alignment: CENTER;
+    -fx-padding: 20px 0 0 0;
+}
+
+/* Responsive Design for Student Details */
+/*@media (max-width: 768px) {
+    .form-container {
+        -fx-padding: 20px;
+    }
+
+    .form-field {
+        -fx-pref-width: 250px;
+    }
+
+    .image-section {
+        -fx-spacing: 15px;
+    }
+
+    .student-image {
+        -fx-fit-width: 120;
+        -fx-fit-height: 120;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-label {
+        -fx-min-width: 120px;
+        -fx-font-size: 14px;
+    }
+
+    .form-field {
+        -fx-pref-width: 220px;
+    }
+
+    .form-button {
+        -fx-pref-width: 120px;
+        -fx-pref-height: 38px;
+        -fx-font-size: 13px;
+    }
+}*/
+
+/* Fallback avatar using CSS */
+.student-image-fallback {
+    -fx-background-color: #1a2a6c;
+    -fx-background-radius: 50%;
+    -fx-min-width: 150px;
+    -fx-min-height: 150px;
+    -fx-alignment: CENTER;
+    -fx-text-fill: white;
+    -fx-font-size: 60px;
+    -fx-font-weight: bold;
+}
+
+/* Existing student image styles */
+.student-image {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 0);
+    -fx-background-radius: 75px;
+    -fx-border-radius: 75px;
+}

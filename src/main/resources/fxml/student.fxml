@@ -66,6 +66,19 @@
         </GridPane>
 
         <!-- Action Buttons -->
+        <!--<HBox spacing="10" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="createStudentButton" text="Create Student" onAction="#handleCreateStudent"
+                        styleClass="form-button" />
+                <Button fx:id="updateStudentButton" text="Update Student" onAction="#handleUpdateStudent"
+                        styleClass="form-button" />
+                <Button fx:id="deleteStudentButton" text="Delete Student" onAction="#handleDeleteStudent"
+                        styleClass="form-button delete-button" />
+                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
+            </children>
+        </HBox>-->
+        <!-- Add this to your existing student.fxml action buttons section -->
         <HBox spacing="10" alignment="CENTER" styleClass="button-container">
             <children>
                 <Button fx:id="createStudentButton" text="Create Student" onAction="#handleCreateStudent"
@@ -74,6 +87,7 @@
                         styleClass="form-button" />
                 <Button fx:id="deleteStudentButton" text="Delete Student" onAction="#handleDeleteStudent"
                         styleClass="form-button delete-button" />
+                <Button text="View Details" onAction="#handleViewStudentDetails" styleClass="form-button" />
                 <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
                 <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
             </children>

@@ -721,11 +721,17 @@ public class DashboardController {
     }
 
     private void updateWindowTitle(String title) {
-        try {
-            Stage stage = (Stage) menuContainer.getScene().getWindow();
-            stage.setTitle(title);
-        } catch (Exception e) {
-            logger.warn("Could not update window title", e);
+        if (menuContainer != null && menuContainer.getScene() != null) {
+            javafx.application.Platform.runLater(() -> {
+                try {
+                    Stage stage = (Stage) menuContainer.getScene().getWindow();
+                    if (stage != null) {
+                        stage.setTitle(title);
+                    }
+                } catch (Exception e) {
+                    logger.debug("Could not update window title (window not ready): {}", title);
+                }
+            });
         }
     }
 

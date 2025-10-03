@@ -7,6 +7,8 @@ module CollegeManagementSystem {
     requires java.sql;
     requires org.apache.logging.log4j;
     requires bcrypt;
+    requires java.desktop;
+    requires javafx.swing;
 
     // Opens packages for FXML reflection and exports for external use
     opens com.college.collegemanagementsystem to javafx.fxml;

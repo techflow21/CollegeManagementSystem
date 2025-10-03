@@ -10,10 +10,15 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -206,70 +211,96 @@ public class StudentController implements Initializable {
         loadClasses();
     }
 
-    private void handleTableSelection(Student selectedStudent) {
-        if (selectedStudent != null) {
-            studentIdField.setText(selectedStudent.getStudentId());
-            firstNameField.setText(selectedStudent.getFirstName());
-            lastNameField.setText(selectedStudent.getLastName());
-            dobPicker.setValue(selectedStudent.getDateOfBirth());
-            genderCombo.setValue(selectedStudent.getGender());
-            addressField.setText(selectedStudent.getAddress());
-            phoneField.setText(selectedStudent.getPhone());
-            emailField.setText(selectedStudent.getEmail());
-            classCombo.setValue(selectedStudent.getClassName());
+    @FXML
+    protected void handleViewStudentDetails(ActionEvent event) {
+        Student selectedStudent = studentTable.getSelectionModel().getSelectedItem();
+        if (selectedStudent == null) {
+            AlertUtil.showError("Selection Error", "Please select a student to view details");
+            return;
+        }
 
-            isEditing = true;
-            createStudentButton.setDisable(true);
-            updateStudentButton.setDisable(false);
-            deleteStudentButton.setDisable(false);
-        } else {
-            resetForm();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/student-details.fxml"));
+            Parent root = loader.load();
+
+            StudentDetailsController controller = loader.getController();
+            controller.setStudent(selectedStudent);
+
+            Stage detailsStage = new Stage();
+            detailsStage.setScene(new Scene(root));
+            detailsStage.setTitle("Student Details - " + selectedStudent.getFirstName() + " " + selectedStudent.getLastName());
+            detailsStage.setMinWidth(600);
+            detailsStage.setMinHeight(700);
+            detailsStage.show();
+        } catch (IOException e) {
+            AlertUtil.showError("Navigation Error", "Could not load student details: " + e.getMessage());
         }
     }
 
-    private void loadStudents() {
-        try {
-            studentList.clear();
-            studentList.addAll(studentService.getAllStudents());
-            studentTable.setItems(studentList);
-        } catch (DatabaseException e) {
-            AlertUtil.showError("Database Error", "Failed to load students: " + e.getMessage());
-        }
-    }
+        private void handleTableSelection (Student selectedStudent){
+            if (selectedStudent != null) {
+                studentIdField.setText(selectedStudent.getStudentId());
+                firstNameField.setText(selectedStudent.getFirstName());
+                lastNameField.setText(selectedStudent.getLastName());
+                dobPicker.setValue(selectedStudent.getDateOfBirth());
+                genderCombo.setValue(selectedStudent.getGender());
+                addressField.setText(selectedStudent.getAddress());
+                phoneField.setText(selectedStudent.getPhone());
+                emailField.setText(selectedStudent.getEmail());
+                classCombo.setValue(selectedStudent.getClassName());
 
-    private void clearForm() {
-        studentIdField.clear();
-        firstNameField.clear();
-        lastNameField.clear();
-        dobPicker.setValue(null);
-        genderCombo.setValue(null);
-        addressField.clear();
-        phoneField.clear();
-        emailField.clear();
-        classCombo.setValue(null);
-    }
-
-    private void resetForm() {
-        clearForm();
-        isEditing = false;
-        createStudentButton.setDisable(false);
-        updateStudentButton.setDisable(true);
-        deleteStudentButton.setDisable(true);
-        studentTable.getSelectionModel().clearSelection();
-    }
-
-    private int getClassIdByName(String className) {
-        if (className == null || className.isEmpty()) return 0;
-        try {
-            var classes = classService.getAllClasses();
-            for (var clazz : classes) {
-                if (className.equals(clazz.getClassName())) {
-                    return clazz.getId();
-                }
+                isEditing = true;
+                createStudentButton.setDisable(true);
+                updateStudentButton.setDisable(false);
+                deleteStudentButton.setDisable(false);
+            } else {
+                resetForm();
             }
-        } catch (DatabaseException e) {
-            // Handle error
         }
-        return 0;
+
+        private void loadStudents () {
+            try {
+                studentList.clear();
+                studentList.addAll(studentService.getAllStudents());
+                studentTable.setItems(studentList);
+            } catch (DatabaseException e) {
+                AlertUtil.showError("Database Error", "Failed to load students: " + e.getMessage());
+            }
+        }
+
+        private void clearForm () {
+            studentIdField.clear();
+            firstNameField.clear();
+            lastNameField.clear();
+            dobPicker.setValue(null);
+            genderCombo.setValue(null);
+            addressField.clear();
+            phoneField.clear();
+            emailField.clear();
+            classCombo.setValue(null);
+        }
+
+        private void resetForm () {
+            clearForm();
+            isEditing = false;
+            createStudentButton.setDisable(false);
+            updateStudentButton.setDisable(true);
+            deleteStudentButton.setDisable(true);
+            studentTable.getSelectionModel().clearSelection();
+        }
+
+        private int getClassIdByName (String className){
+            if (className == null || className.isEmpty()) return 0;
+            try {
+                var classes = classService.getAllClasses();
+                for (var clazz : classes) {
+                    if (className.equals(clazz.getClassName())) {
+                        return clazz.getId();
+                    }
+                }
+            } catch (DatabaseException e) {
+                // Handle error
+            }
+            return 0;
+        }
     }
-}
