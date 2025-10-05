@@ -6,110 +6,46 @@
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.college.collegemanagementsystem.controller.StudentController"
-      styleClass="form-container">
+      styleClass="students-container">
     <children>
-        <Label text="Student Management" styleClass="form-title" />
-
-        <!-- Student Form -->
-        <GridPane hgap="10" vgap="10" styleClass="form-grid">
-            <columnConstraints>
-                <ColumnConstraints hgrow="NEVER" minWidth="120" />
-                <ColumnConstraints hgrow="ALWAYS" />
-            </columnConstraints>
-
+        <!-- Header with Search and Add Button -->
+        <HBox spacing="15" alignment="CENTER_RIGHT" styleClass="header-section">
             <children>
-                <Label text="Student ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <TextField fx:id="studentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"
-                           styleClass="form-field" />
-
-                <Label text="First Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <TextField fx:id="firstNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"
-                           styleClass="form-field" />
-
-                <Label text="Last Name:" GridPane.rowIndex="2" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <TextField fx:id="lastNameField" GridPane.rowIndex="2" GridPane.columnIndex="1"
-                           styleClass="form-field" />
-
-                <Label text="Date of Birth:" GridPane.rowIndex="3" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <DatePicker fx:id="dobPicker" GridPane.rowIndex="3" GridPane.columnIndex="1"
-                            styleClass="form-field" />
-
-                <Label text="Gender:" GridPane.rowIndex="4" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <ComboBox fx:id="genderCombo" GridPane.rowIndex="4" GridPane.columnIndex="1"
-                          styleClass="form-field" />
-
-                <Label text="Address:" GridPane.rowIndex="5" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <TextField fx:id="addressField" GridPane.rowIndex="5" GridPane.columnIndex="1"
-                           styleClass="form-field" />
-
-                <Label text="Phone:" GridPane.rowIndex="6" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <TextField fx:id="phoneField" GridPane.rowIndex="6" GridPane.columnIndex="1"
-                           styleClass="form-field" />
-
-                <Label text="Email:" GridPane.rowIndex="7" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <TextField fx:id="emailField" GridPane.rowIndex="7" GridPane.columnIndex="1"
-                           styleClass="form-field" />
-
-                <Label text="Class:" GridPane.rowIndex="8" GridPane.columnIndex="0"
-                       styleClass="form-label" />
-                <ComboBox fx:id="classCombo" GridPane.rowIndex="8" GridPane.columnIndex="1"
-                          styleClass="form-field" />
+                <TextField fx:id="searchField" promptText="Search students..."
+                           styleClass="search-field" HBox.hgrow="ALWAYS" />
+                <Button fx:id="addStudentButton" text="Add Student" onAction="#handleAddStudent"
+                        styleClass="add-button" />
             </children>
-        </GridPane>
-
-        <!-- Action Buttons -->
-        <!--<HBox spacing="10" alignment="CENTER" styleClass="button-container">
-            <children>
-                <Button fx:id="createStudentButton" text="Create Student" onAction="#handleCreateStudent"
-                        styleClass="form-button" />
-                <Button fx:id="updateStudentButton" text="Update Student" onAction="#handleUpdateStudent"
-                        styleClass="form-button" />
-                <Button fx:id="deleteStudentButton" text="Delete Student" onAction="#handleDeleteStudent"
-                        styleClass="form-button delete-button" />
-                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
-                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
-            </children>
-        </HBox>-->
-        <!-- Add this to your existing student.fxml action buttons section -->
-        <HBox spacing="10" alignment="CENTER" styleClass="button-container">
-            <children>
-                <Button fx:id="createStudentButton" text="Create Student" onAction="#handleCreateStudent"
-                        styleClass="form-button" />
-                <Button fx:id="updateStudentButton" text="Update Student" onAction="#handleUpdateStudent"
-                        styleClass="form-button" />
-                <Button fx:id="deleteStudentButton" text="Delete Student" onAction="#handleDeleteStudent"
-                        styleClass="form-button delete-button" />
-                <Button text="View Details" onAction="#handleViewStudentDetails" styleClass="form-button" />
-                <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
-                <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
-            </children>
+            <padding>
+                <Insets top="20" bottom="20" left="20" right="20" />
+            </padding>
         </HBox>
 
         <!-- Students Table -->
-        <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <VBox VBox.vgrow="ALWAYS">
             <children>
-                <Label text="Students List" styleClass="table-title" />
-                <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+                <TableView fx:id="studentTable" VBox.vgrow="ALWAYS" styleClass="students-table">
                     <columns>
                         <TableColumn fx:id="studentIdCol" text="Student ID" prefWidth="120" />
-                        <TableColumn fx:id="firstNameCol" text="First Name" prefWidth="120" />
-                        <TableColumn fx:id="lastNameCol" text="Last Name" prefWidth="120" />
+                        <TableColumn fx:id="firstNameCol" text="First Name" prefWidth="140" />
+                        <TableColumn fx:id="lastNameCol" text="Last Name" prefWidth="140" />
                         <TableColumn fx:id="classNameCol" text="Class" prefWidth="150" />
-                        <TableColumn fx:id="createdAtCol" text="Created At" prefWidth="180" />
+                        <TableColumn fx:id="emailCol" text="Email" prefWidth="200" />
+                        <TableColumn fx:id="actionCol" text="Actions" prefWidth="220" sortable="false" />
                     </columns>
                 </TableView>
+
+                <!-- Pagination -->
+                <HBox alignment="CENTER" styleClass="pagination-container">
+                    <children>
+                        <Pagination fx:id="pagination" maxPageIndicatorCount="10" />
+                        <Button text="Refresh" onAction="#handleRefresh" styleClass="refresh-button" />
+                    </children>
+                    <padding>
+                        <Insets top="15" bottom="15" />
+                    </padding>
+                </HBox>
             </children>
         </VBox>
     </children>
-    <padding>
-        <Insets top="20" bottom="20" left="20" right="20" />
-    </padding>
 </VBox>

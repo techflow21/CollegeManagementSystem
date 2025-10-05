@@ -16,6 +16,9 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.fxml.Initializable;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -30,6 +33,7 @@ public class LoginController implements Initializable {
     private ImageView schLogoView;
 
     private final UserService userService = new UserService();
+    private static final Logger logger = LogManager.getLogger(DashboardController.class);
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -86,7 +90,41 @@ public class LoginController implements Initializable {
         Platform.exit();
     }
 
+    // In LoginController.java, update the loadDashboard method:
     private void loadDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/dashboard.fxml"));
+            if (loader.getLocation() == null) {
+                throw new IOException("Dashboard FXML file not found at /fxml/dashboard.fxml");
+            }
+
+            Parent root = loader.load();
+
+            Scene scene = new Scene(root);
+            // Only load the main CSS file
+            URL cssUrl = getClass().getResource("/styles/style.css");
+            if (cssUrl != null) {
+                scene.getStylesheets().add(cssUrl.toExternalForm());
+            } else {
+                logger.warn("Style.css not found");
+            }
+
+            Stage stage = (Stage) usernameField.getScene().getWindow();
+            stage.setScene(scene);
+            stage.setTitle("College Management System - Dashboard");
+
+            logger.debug("Dashboard loaded successfully");
+
+        } catch (IOException e) {
+            logger.error("Error loading dashboard", e);
+            AlertUtil.showError("Navigation Error", "Could not load dashboard: " + e.getMessage());
+        } catch (Exception e) {
+            logger.error("Unexpected error loading dashboard", e);
+            AlertUtil.showError("Navigation Error", "Unexpected error loading dashboard: " + e.getMessage());
+        }
+    }
+
+    /*private void loadDashboard() {
         try {
             URL dashboardUrl = getClass().getResource("/fxml/dashboard.fxml");
             if (dashboardUrl == null) {
@@ -107,11 +145,11 @@ public class LoginController implements Initializable {
             // Set window size to match dashboard (85% width, 90% height of screen)
             Screen screen = Screen.getPrimary();
             javafx.geometry.Rectangle2D bounds = screen.getVisualBounds();
-            /*double windowWidth = bounds.getWidth() * 0.75;
+            *//*double windowWidth = bounds.getWidth() * 0.75;
             double windowHeight = bounds.getHeight() * 0.90;
 
             stage.setMinWidth(800);
-            stage.setMinHeight(700);*/
+            stage.setMinHeight(700);*//*
 
             double windowWidth = bounds.getWidth() * 0.80;
             double windowHeight = bounds.getHeight() * 0.90;
@@ -131,5 +169,5 @@ public class LoginController implements Initializable {
             AlertUtil.showError("Navigation Error", "Could not load dashboard: " + e.getMessage());
             e.printStackTrace();
         }
-    }
+    }*/
 }

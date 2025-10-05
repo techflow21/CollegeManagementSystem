@@ -1,3 +1,4 @@
+// src/main/java/com/college/collegemanagementsystem/controller/InstructorController.java
 package com.college.collegemanagementsystem.controller;
 
 import com.college.collegemanagementsystem.exception.BusinessException;
@@ -38,7 +39,7 @@ public class InstructorController implements Initializable {
     @FXML
     private ComboBox<String> subjectCombo;
     @FXML
-    private TableView<Instructor> teacherTable;
+    private TableView<Instructor> instructorTable; // Changed from teacherTable
     @FXML
     private TableColumn<Instructor, String> teacherIdCol;
     @FXML
@@ -50,15 +51,15 @@ public class InstructorController implements Initializable {
     @FXML
     private TableColumn<Instructor, String> createdAtCol;
     @FXML
-    private Button createTeacherButton;
+    private Button createInstructorButton; // Changed from createTeacherButton
     @FXML
-    private Button updateTeacherButton;
+    private Button updateInstructorButton; // Changed from updateTeacherButton
     @FXML
-    private Button deleteTeacherButton;
+    private Button deleteInstructorButton; // Changed from deleteTeacherButton
 
-    private InstructorService teacherService = new InstructorService();
+    private InstructorService instructorService = new InstructorService(); // Changed from teacherService
     private SubjectService subjectService = new SubjectService();
-    private ObservableList<Instructor> teacherList = FXCollections.observableArrayList();
+    private ObservableList<Instructor> instructorList = FXCollections.observableArrayList(); // Changed from teacherList
     private ObservableList<String> subjectNames = FXCollections.observableArrayList();
     private boolean isEditing = false;
 
@@ -67,11 +68,11 @@ public class InstructorController implements Initializable {
         setupGenderCombo();
         loadSubjects();
         setupTableColumns();
-        loadTeachers();
+        loadInstructors(); // Changed from loadTeachers
         setupButtonStates();
 
         // Set up table selection listener
-        teacherTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+        instructorTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             handleTableSelection(newSelection);
         });
     }
@@ -102,96 +103,96 @@ public class InstructorController implements Initializable {
     }
 
     private void setupButtonStates() {
-        updateTeacherButton.setDisable(true);
-        deleteTeacherButton.setDisable(true);
+        updateInstructorButton.setDisable(true); // Changed from updateTeacherButton
+        deleteInstructorButton.setDisable(true); // Changed from deleteTeacherButton
     }
 
     @FXML
-    protected void handleCreateTeacher(ActionEvent event) {
+    protected void handleCreateInstructor(ActionEvent event) { // Changed from handleCreateTeacher
         if (isEditing) {
             resetForm();
         }
 
         try {
-            Instructor teacher = new Instructor();
-            teacher.setTeacherId(teacherIdField.getText().trim());
-            teacher.setFirstName(firstNameField.getText().trim());
-            teacher.setLastName(lastNameField.getText().trim());
-            teacher.setDateOfBirth(dobPicker.getValue());
-            teacher.setGender(genderCombo.getValue());
-            teacher.setAddress(addressField.getText().trim());
-            teacher.setPhone(phoneField.getText().trim());
-            teacher.setEmail(emailField.getText().trim());
-            teacher.setSubjectId(getSubjectIdByName(subjectCombo.getValue()));
+            Instructor instructor = new Instructor(); // Changed from teacher
+            instructor.setTeacherId(teacherIdField.getText().trim());
+            instructor.setFirstName(firstNameField.getText().trim());
+            instructor.setLastName(lastNameField.getText().trim());
+            instructor.setDateOfBirth(dobPicker.getValue());
+            instructor.setGender(genderCombo.getValue());
+            instructor.setAddress(addressField.getText().trim());
+            instructor.setPhone(phoneField.getText().trim());
+            instructor.setEmail(emailField.getText().trim());
+            instructor.setSubjectId(getSubjectIdByName(subjectCombo.getValue()));
 
-            teacherService.createTeacher(teacher);
-            AlertUtil.showInfo("Success", "Teacher created successfully!");
-            loadTeachers();
+            instructorService.createInstructor(instructor); // Changed from createTeacher
+            AlertUtil.showInfo("Success", "Instructor created successfully!"); // Changed message
+            loadInstructors(); // Changed from loadTeachers
             clearForm();
 
         } catch (BusinessException e) {
             AlertUtil.showError("Business Error", e.getMessage());
         } catch (DatabaseException e) {
-            AlertUtil.showError("Database Error", "Failed to create teacher: " + e.getMessage());
+            AlertUtil.showError("Database Error", "Failed to create instructor: " + e.getMessage()); // Changed message
         }
     }
 
     @FXML
-    protected void handleUpdateTeacher(ActionEvent event) {
-        Instructor selectedTeacher = teacherTable.getSelectionModel().getSelectedItem();
-        if (selectedTeacher == null) {
-            AlertUtil.showError("Selection Error", "Please select a teacher to update");
+    protected void handleUpdateInstructor(ActionEvent event) { // Changed from handleUpdateTeacher
+        Instructor selectedInstructor = instructorTable.getSelectionModel().getSelectedItem(); // Changed from teacherTable
+        if (selectedInstructor == null) {
+            AlertUtil.showError("Selection Error", "Please select an instructor to update"); // Changed message
             return;
         }
 
         try {
-            Instructor teacher = new Instructor();
-            teacher.setId(selectedTeacher.getId());
-            teacher.setTeacherId(teacherIdField.getText().trim());
-            teacher.setFirstName(firstNameField.getText().trim());
-            teacher.setLastName(lastNameField.getText().trim());
-            teacher.setDateOfBirth(dobPicker.getValue());
-            teacher.setGender(genderCombo.getValue());
-            teacher.setAddress(addressField.getText().trim());
-            teacher.setPhone(phoneField.getText().trim());
-            teacher.setEmail(emailField.getText().trim());
-            teacher.setSubjectId(getSubjectIdByName(subjectCombo.getValue()));
+            Instructor instructor = new Instructor(); // Changed from teacher
+            instructor.setId(selectedInstructor.getId());
+            instructor.setTeacherId(teacherIdField.getText().trim());
+            instructor.setFirstName(firstNameField.getText().trim());
+            instructor.setLastName(lastNameField.getText().trim());
+            instructor.setDateOfBirth(dobPicker.getValue());
+            instructor.setGender(genderCombo.getValue());
+            instructor.setAddress(addressField.getText().trim());
+            instructor.setPhone(phoneField.getText().trim());
+            instructor.setEmail(emailField.getText().trim());
+            instructor.setSubjectId(getSubjectIdByName(subjectCombo.getValue()));
 
-            teacherService.updateTeacher(teacher);
-            AlertUtil.showInfo("Success", "Teacher updated successfully!");
-            loadTeachers();
+            instructorService.updateInstructor(instructor); // Changed from updateTeacher
+            AlertUtil.showInfo("Success", "Instructor updated successfully!"); // Changed message
+            loadInstructors(); // Changed from loadTeachers
             resetForm();
 
         } catch (BusinessException e) {
             AlertUtil.showError("Business Error", e.getMessage());
         } catch (DatabaseException e) {
-            AlertUtil.showError("Database Error", "Failed to update teacher: " + e.getMessage());
+            AlertUtil.showError("Database Error", "Failed to update instructor: " + e.getMessage()); // Changed message
         }
     }
 
     @FXML
-    protected void handleDeleteTeacher(ActionEvent event) {
-        Instructor selectedTeacher = teacherTable.getSelectionModel().getSelectedItem();
-        if (selectedTeacher == null) {
-            AlertUtil.showError("Selection Error", "Please select a teacher to delete");
+    protected void handleDeleteInstructor(ActionEvent event) { // Changed from handleDeleteTeacher
+        Instructor selectedInstructor = instructorTable.getSelectionModel().getSelectedItem(); // Changed from teacherTable
+        if (selectedInstructor == null) {
+            AlertUtil.showError("Selection Error", "Please select an instructor to delete"); // Changed message
             return;
         }
 
         boolean confirmed = AlertUtil.showConfirmation(
                 "Confirm Deletion",
-                "Are you sure you want to delete teacher '" + selectedTeacher.getFirstName() + " " + selectedTeacher.getLastName() + "'?"
+                "Are you sure you want to delete instructor '" + selectedInstructor.getFirstName() + " " + selectedInstructor.getLastName() + "'?" // Changed message
         );
 
         if (confirmed) {
             try {
-                teacherService.deleteTeacher(selectedTeacher.getId());
-                AlertUtil.showInfo("Success", "Teacher deleted successfully!");
-                loadTeachers();
+                instructorService.deleteInstructor(selectedInstructor.getId()); // Changed from deleteTeacher
+                AlertUtil.showInfo("Success", "Instructor deleted successfully!"); // Changed message
+                loadInstructors(); // Changed from loadTeachers
                 resetForm();
             } catch (BusinessException e) {
                 AlertUtil.showError("Business Error", e.getMessage());
             } catch (DatabaseException e) {
-                AlertUtil.showError("Database Error", "Failed to delete teacher: " + e.getMessage());
+                AlertUtil.showError("Database Error", "Failed to delete instructor: " + e.getMessage()); // Changed message
             }
         }
     }
@@ -203,38 +204,38 @@ public class InstructorController implements Initializable {
 
     @FXML
     protected void handleRefresh(ActionEvent event) {
-        loadTeachers();
+        loadInstructors(); // Changed from loadTeachers
         loadSubjects();
     }
 
-    private void handleTableSelection(Instructor selectedTeacher) {
-        if (selectedTeacher != null) {
-            teacherIdField.setText(selectedTeacher.getTeacherId());
-            firstNameField.setText(selectedTeacher.getFirstName());
-            lastNameField.setText(selectedTeacher.getLastName());
-            dobPicker.setValue(selectedTeacher.getDateOfBirth());
-            genderCombo.setValue(selectedTeacher.getGender());
-            addressField.setText(selectedTeacher.getAddress());
-            phoneField.setText(selectedTeacher.getPhone());
-            emailField.setText(selectedTeacher.getEmail());
-            subjectCombo.setValue(selectedTeacher.getSubjectName());
+    private void handleTableSelection(Instructor selectedInstructor) { // Changed from selectedTeacher
+        if (selectedInstructor != null) {
+            teacherIdField.setText(selectedInstructor.getTeacherId());
+            firstNameField.setText(selectedInstructor.getFirstName());
+            lastNameField.setText(selectedInstructor.getLastName());
+            dobPicker.setValue(selectedInstructor.getDateOfBirth());
+            genderCombo.setValue(selectedInstructor.getGender());
+            addressField.setText(selectedInstructor.getAddress());
+            phoneField.setText(selectedInstructor.getPhone());
+            emailField.setText(selectedInstructor.getEmail());
+            subjectCombo.setValue(selectedInstructor.getSubjectName());
 
             isEditing = true;
-            createTeacherButton.setDisable(true);
-            updateTeacherButton.setDisable(false);
-            deleteTeacherButton.setDisable(false);
+            createInstructorButton.setDisable(true); // Changed from createTeacherButton
+            updateInstructorButton.setDisable(false); // Changed from updateTeacherButton
+            deleteInstructorButton.setDisable(false); // Changed from deleteTeacherButton
         } else {
             resetForm();
         }
     }
 
-    private void loadTeachers() {
+    private void loadInstructors() { // Changed from loadTeachers
         try {
-            teacherList.clear();
-            teacherList.addAll(teacherService.getAllTeachers());
-            teacherTable.setItems(teacherList);
+            instructorList.clear(); // Changed from teacherList
+            instructorList.addAll(instructorService.getAllInstructors()); // Changed from getAllTeachers
+            instructorTable.setItems(instructorList); // Changed from teacherTable
         } catch (DatabaseException e) {
-            AlertUtil.showError("Database Error", "Failed to load teachers: " + e.getMessage());
+            AlertUtil.showError("Database Error", "Failed to load instructors: " + e.getMessage()); // Changed message
         }
     }
 
@@ -253,10 +254,10 @@ public class InstructorController implements Initializable {
     private void resetForm() {
         clearForm();
         isEditing = false;
-        createTeacherButton.setDisable(false);
-        updateTeacherButton.setDisable(true);
-        deleteTeacherButton.setDisable(true);
-        teacherTable.getSelectionModel().clearSelection();
+        createInstructorButton.setDisable(false); // Changed from createTeacherButton
+        updateInstructorButton.setDisable(true); // Changed from updateTeacherButton
+        deleteInstructorButton.setDisable(true); // Changed from deleteTeacherButton
+        instructorTable.getSelectionModel().clearSelection(); // Changed from teacherTable
     }
 
     private int getSubjectIdByName(String subjectName) {

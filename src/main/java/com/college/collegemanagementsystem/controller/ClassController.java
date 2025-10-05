@@ -4,7 +4,7 @@ import com.college.collegemanagementsystem.exception.BusinessException;
 import com.college.collegemanagementsystem.exception.DatabaseException;
 import com.college.collegemanagementsystem.model.Class;
 import com.college.collegemanagementsystem.service.ClassService;
-import com.college.collegemanagementsystem.service.InstructorService;
+import com.college.collegemanagementsystem.service.InstructorService; // Changed from TeacherService
 import com.college.collegemanagementsystem.util.AlertUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,7 +23,7 @@ public class ClassController implements Initializable {
     @FXML
     private TextField classCodeField;
     @FXML
-    private ComboBox<String> teacherCombo;
+    private ComboBox<String> teacherCombo; // Changed from instructorCombo
     @FXML
     private TableView<Class> classTable;
     @FXML
@@ -31,7 +31,7 @@ public class ClassController implements Initializable {
     @FXML
     private TableColumn<Class, String> classCodeCol;
     @FXML
-    private TableColumn<Class, String> teacherNameCol;
+    private TableColumn<Class, String> teacherNameCol; // Changed from instructorNameCol
     @FXML
     private Button createClassButton;
     @FXML
@@ -40,14 +40,14 @@ public class ClassController implements Initializable {
     private Button deleteClassButton;
 
     private ClassService classService = new ClassService();
-    private InstructorService teacherService = new InstructorService();
+    private InstructorService instructorService = new InstructorService(); // Changed from teacherService
     private ObservableList<Class> classList = FXCollections.observableArrayList();
-    private ObservableList<String> teacherNames = FXCollections.observableArrayList();
+    private ObservableList<String> instructorNames = FXCollections.observableArrayList(); // Changed from teacherNames
     private boolean isEditing = false;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        loadTeachers();
+        loadInstructors(); // Changed from loadTeachers
         setupTableColumns();
         loadClasses();
         setupButtonStates();
@@ -58,24 +58,24 @@ public class ClassController implements Initializable {
         });
     }
 
-    private void loadTeachers() {
+    private void loadInstructors() { // Changed from loadTeachers
         try {
-            teacherNames.clear();
-            teacherNames.add("None");
-            var teachers = teacherService.getAllTeachers();
-            for (var teacher : teachers) {
-                teacherNames.add(teacher.getFirstName() + " " + teacher.getLastName());
+            instructorNames.clear(); // Changed from teacherNames
+            instructorNames.add("None"); // Changed from teacherNames
+            var instructors = instructorService.getAllInstructors(); // Changed from teacherService.getAllTeachers()
+            for (var instructor : instructors) { // Changed from teacher
+                instructorNames.add(instructor.getFirstName() + " " + instructor.getLastName()); // Changed from teacher
             }
-            teacherCombo.setItems(teacherNames);
+            teacherCombo.setItems(instructorNames); // Changed from instructorNames
         } catch (DatabaseException e) {
-            AlertUtil.showError("Database Error", "Could not load teachers: " + e.getMessage());
+            AlertUtil.showError("Database Error", "Could not load instructors: " + e.getMessage()); // Changed message
         }
     }
 
     private void setupTableColumns() {
         classNameCol.setCellValueFactory(new PropertyValueFactory<>("className"));
         classCodeCol.setCellValueFactory(new PropertyValueFactory<>("classCode"));
-        teacherNameCol.setCellValueFactory(new PropertyValueFactory<>("teacherName"));
+        teacherNameCol.setCellValueFactory(new PropertyValueFactory<>("teacherName")); // Changed from instructorName
     }
 
     private void setupButtonStates() {
@@ -93,7 +93,7 @@ public class ClassController implements Initializable {
             Class clazz = new Class();
             clazz.setClassName(classNameField.getText().trim());
             clazz.setClassCode(classCodeField.getText().trim());
-            clazz.setTeacherId(getTeacherIdByName(teacherCombo.getValue()));
+            clazz.setTeacherId(getInstructorIdByName(teacherCombo.getValue())); // Changed from getTeacherIdByName
 
             classService.createClass(clazz);
             AlertUtil.showInfo("Success", "Class created successfully!");
@@ -120,7 +120,7 @@ public class ClassController implements Initializable {
             clazz.setId(selectedClass.getId());
             clazz.setClassName(classNameField.getText().trim());
             clazz.setClassCode(classCodeField.getText().trim());
-            clazz.setTeacherId(getTeacherIdByName(teacherCombo.getValue()));
+            clazz.setTeacherId(getInstructorIdByName(teacherCombo.getValue())); // Changed from getTeacherIdByName
 
             classService.updateClass(clazz);
             AlertUtil.showInfo("Success", "Class updated successfully!");
@@ -169,14 +169,14 @@ public class ClassController implements Initializable {
     @FXML
     protected void handleRefresh(ActionEvent event) {
         loadClasses();
-        loadTeachers();
+        loadInstructors(); // Changed from loadTeachers
     }
 
     private void handleTableSelection(Class selectedClass) {
         if (selectedClass != null) {
             classNameField.setText(selectedClass.getClassName());
             classCodeField.setText(selectedClass.getClassCode());
-            teacherCombo.setValue(selectedClass.getTeacherName());
+            teacherCombo.setValue(selectedClass.getTeacherName()); // Changed from instructorName
 
             isEditing = true;
             createClassButton.setDisable(true);
@@ -200,7 +200,7 @@ public class ClassController implements Initializable {
     private void clearForm() {
         classNameField.clear();
         classCodeField.clear();
-        teacherCombo.setValue(null);
+        teacherCombo.setValue(null); // Changed from instructorCombo
     }
 
     private void resetForm() {
@@ -212,13 +212,13 @@ public class ClassController implements Initializable {
         classTable.getSelectionModel().clearSelection();
     }
 
-    private int getTeacherIdByName(String teacherName) {
-        if (teacherName == null || "None".equals(teacherName)) return 0;
+    private int getInstructorIdByName(String instructorName) { // Changed from getTeacherIdByName
+        if (instructorName == null || "None".equals(instructorName)) return 0;
         try {
-            var teachers = teacherService.getAllTeachers();
-            for (var teacher : teachers) {
-                if (teacherName.equals(teacher.getFirstName() + " " + teacher.getLastName())) {
-                    return teacher.getId();
+            var instructors = instructorService.getAllInstructors(); // Changed from teacherService.getAllTeachers()
+            for (var instructor : instructors) { // Changed from teacher
+                if (instructorName.equals(instructor.getFirstName() + " " + instructor.getLastName())) { // Changed from teacher
+                    return instructor.getId(); // Changed from teacher
                 }
             }
         } catch (DatabaseException e) {

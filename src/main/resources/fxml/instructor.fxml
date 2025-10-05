@@ -8,9 +8,9 @@
       fx:controller="com.college.collegemanagementsystem.controller.InstructorController"
       styleClass="form-container">
     <children>
-        <Label text="Teacher Management" styleClass="form-title" />
+        <Label text="Instructor Management" styleClass="form-title" />
 
-        <!-- Teacher Form -->
+        <!-- Instructor Form -->
         <GridPane hgap="10" vgap="10" styleClass="form-grid">
             <columnConstraints>
                 <ColumnConstraints hgrow="NEVER" minWidth="120" />
@@ -18,7 +18,7 @@
             </columnConstraints>
 
             <children>
-                <Label text="Teacher ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                <Label text="Instructor ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"
                        styleClass="form-label" />
                 <TextField fx:id="teacherIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"
                            styleClass="form-field" />
@@ -68,24 +68,24 @@
         <!-- Action Buttons -->
         <HBox spacing="10" alignment="CENTER" styleClass="button-container">
             <children>
-                <Button fx:id="createTeacherButton" text="Create Teacher" onAction="#handleCreateTeacher"
+                <Button fx:id="createInstructorButton" text="Create Instructor" onAction="#handleCreateInstructor"
                         styleClass="form-button" />
-                <Button fx:id="updateTeacherButton" text="Update Teacher" onAction="#handleUpdateTeacher"
+                <Button fx:id="updateInstructorButton" text="Update Instructor" onAction="#handleUpdateInstructor"
                         styleClass="form-button" />
-                <Button fx:id="deleteTeacherButton" text="Delete Teacher" onAction="#handleDeleteTeacher"
+                <Button fx:id="deleteInstructorButton" text="Delete Instructor" onAction="#handleDeleteInstructor"
                         styleClass="form-button delete-button" />
                 <Button text="Cancel" onAction="#handleCancel" styleClass="form-button" />
                 <Button text="Refresh" onAction="#handleRefresh" styleClass="form-button" />
             </children>
         </HBox>
 
-        <!-- Teachers Table -->
+        <!-- Instructors Table -->
         <VBox spacing="10" VBox.vgrow="ALWAYS">
             <children>
                 <Label text="Instructors List" styleClass="table-title" />
-                <TableView fx:id="teacherTable" VBox.vgrow="ALWAYS">
+                <TableView fx:id="instructorTable" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="teacherIdCol" text="Teacher ID" prefWidth="120" />
+                        <TableColumn fx:id="teacherIdCol" text="Instructor ID" prefWidth="120" />
                         <TableColumn fx:id="firstNameCol" text="First Name" prefWidth="120" />
                         <TableColumn fx:id="lastNameCol" text="Last Name" prefWidth="120" />
                         <TableColumn fx:id="subjectNameCol" text="Subject" prefWidth="200" />

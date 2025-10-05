@@ -1,3 +1,4 @@
+// src/main/java/com/college/collegemanagementsystem/service/ClassService.java
 package com.college.collegemanagementsystem.service;
 
 import com.college.collegemanagementsystem.database.DatabaseManager;
@@ -65,10 +66,11 @@ public class ClassService {
 
     public List<Class> getAllClasses() throws DatabaseException {
         List<Class> classes = new ArrayList<>();
+        // Updated SQL to join with instructors table instead of teachers
         String sql = """
-            SELECT c.id, c.class_name, c.class_code, c.teacher_id, t.first_name, t.last_name
+            SELECT c.id, c.class_name, c.class_code, c.teacher_id, i.first_name, i.last_name
             FROM classes c
-            LEFT JOIN teachers t ON c.teacher_id = t.id
+            LEFT JOIN instructors i ON c.teacher_id = i.id
             ORDER BY c.class_name
             """;
 
@@ -92,10 +94,11 @@ public class ClassService {
             throw new BusinessException("Invalid class ID");
         }
 
+        // Updated SQL to join with instructors table instead of teachers
         String sql = """
-            SELECT c.id, c.class_name, c.class_code, c.teacher_id, t.first_name, t.last_name
+            SELECT c.id, c.class_name, c.class_code, c.teacher_id, i.first_name, i.last_name
             FROM classes c
-            LEFT JOIN teachers t ON c.teacher_id = t.id
+            LEFT JOIN instructors i ON c.teacher_id = i.id
             WHERE c.id = ?
             """;
 
@@ -246,7 +249,7 @@ public class ClassService {
 
         // Teacher validation
         if (clazz.getTeacherId() < 0) {
-            throw new BusinessException("Invalid teacher selection");
+            throw new BusinessException("Invalid instructor selection");
         }
     }
 }

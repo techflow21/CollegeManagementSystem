@@ -6,23 +6,21 @@ import com.college.collegemanagementsystem.model.Student;
 import com.college.collegemanagementsystem.service.ClassService;
 import com.college.collegemanagementsystem.service.StudentService;
 import com.college.collegemanagementsystem.util.AlertUtil;
-//import javafx.scene.image.PixelReader;
-//import javafx.scene.image.PixelWriter;
-//import javafx.scene.image.WritableImage;
-//import java.nio.IntBuffer;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import javax.imageio.ImageIO;
+
 import java.awt.*;
+
+import java.awt.TextField;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -61,7 +59,7 @@ public class StudentDetailsController {
     private StudentService studentService = new StudentService();
     private ClassService classService = new ClassService();
     private Student currentStudent;
-    private byte[] studentImageBytes;
+    private byte[] studentImageBytes; // Store image bytes for saving
 
     @FXML
     public void initialize() {
@@ -113,13 +111,22 @@ public class StudentDetailsController {
     }
 
     private void loadStudentImage() {
-        // Show default avatar
+        // Show default avatar or existing student image
         try {
+            if (currentStudent != null && currentStudent.getImagePath() != null &&
+                    !currentStudent.getImagePath().isEmpty()) {
+                File imageFile = new File(currentStudent.getImagePath());
+                if (imageFile.exists()) {
+                    Image image = new Image(imageFile.toURI().toString());
+                    studentImageView.setImage(image);
+                    return;
+                }
+            }
+            // Load default avatar
             Image defaultImage = new Image(getClass().getResourceAsStream("/images/default-avatar.png"));
             studentImageView.setImage(defaultImage);
         } catch (Exception e) {
-            // Fallback to empty image
-            studentImageView.setImage(null);
+            // Fallback handled by CSS
         }
     }
 
@@ -137,8 +144,10 @@ public class StudentDetailsController {
             student.setPhone(phoneField.getText().trim());
             student.setEmail(emailField.getText().trim());
             student.setClassId(getClassIdByName(classCombo.getValue()));
+            student.setImagePath(currentStudent.getImagePath()); // Keep existing image path
 
-            studentService.updateStudent(student);
+            // Pass both student and image bytes to updateStudent
+            studentService.updateStudent(student, studentImageBytes);
             AlertUtil.showInfo("Success", "Student updated successfully!");
 
             Stage stage = (Stage) backButton.getScene().getWindow();
@@ -174,32 +183,22 @@ public class StudentDetailsController {
         // For Windows + Java 21, use this simple approach:
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Camera Capture");
-        alert.setHeaderText("Windows Camera Access");
+        alert.setHeaderText("Windows Camera Integration");
         alert.setContentText(
                 "To capture a photo from your webcam:\n\n" +
                         "1. Click 'OK' to open your default camera app\n" +
                         "2. Take a photo and save it to your Pictures folder\n" +
                         "3. Return to this application and click 'Upload Image'\n" +
-                        "4. Select the photo you just took\n"
+                        "4. Select the photo you just took\n\n" +
+                        "This is the most reliable method for Windows systems."
         );
         alert.showAndWait();
 
         // Try to open Windows Camera app
         try {
             if (Desktop.isDesktopSupported()) {
-                Desktop desktop = Desktop.getDesktop();
-                if (desktop.isSupported(Desktop.Action.OPEN)) {
-                    // This might not work on all Windows versions
-                    // But we'll try to open the camera
-                    try {
-                        // Execute Windows camera command
-                        ProcessBuilder pb = new ProcessBuilder("start", "microsoft.windows.camera:");
-                        pb.command("cmd", "/c", "start microsoft.windows.camera:");
-                        pb.start();
-                    } catch (Exception e) {
-                        // Fallback: just show the instructions
-                    }
-                }
+                ProcessBuilder pb = new ProcessBuilder("cmd", "/c", "start microsoft.windows.camera:");
+                pb.start();
             }
         } catch (Exception e) {
             // Camera app couldn't be opened, but instructions are already shown
@@ -221,7 +220,7 @@ public class StudentDetailsController {
                 Image fxImage = SwingFXUtils.toFXImage(resizedImage, null);
                 studentImageView.setImage(fxImage);
 
-                // Convert to bytes
+                // Convert to bytes for storage
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 ImageIO.write(resizedImage, "png", baos);
                 studentImageBytes = baos.toByteArray();

@@ -21,7 +21,8 @@ public class Student {
     private SimpleStringProperty email;
     private SimpleIntegerProperty classId;
     private SimpleStringProperty className;
-    private SimpleObjectProperty<LocalDateTime> createdAt; // Changed from String to LocalDateTime
+    private SimpleObjectProperty<LocalDateTime> createdAt;
+    private SimpleStringProperty imagePath; // New property for image path
 
     public Student() {
         this.id = new SimpleIntegerProperty();
@@ -35,7 +36,8 @@ public class Student {
         this.email = new SimpleStringProperty();
         this.classId = new SimpleIntegerProperty();
         this.className = new SimpleStringProperty();
-        this.createdAt = new SimpleObjectProperty<>(); // Initialize as LocalDateTime
+        this.createdAt = new SimpleObjectProperty<>();
+        this.imagePath = new SimpleStringProperty(); // Initialize image path
     }
 
     // Getters and Setters
@@ -123,6 +125,11 @@ public class Student {
             }
         }
     }
+
+    // New getter and setter for imagePath
+    public String getImagePath() { return imagePath.get(); }
+    public void setImagePath(String imagePath) { this.imagePath.set(imagePath); }
+    public SimpleStringProperty imagePathProperty() { return imagePath; }
 
     @Override
     public String toString() {

@@ -1,8 +1,9 @@
 package com.college.collegemanagementsystem.model;
 
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -19,6 +20,7 @@ public class Instructor {
     private SimpleIntegerProperty subjectId;
     private SimpleStringProperty subjectName;
     private SimpleObjectProperty<LocalDateTime> createdAt;
+    private SimpleStringProperty imagePath; // For image path storage
 
     public Instructor() {
         this.id = new SimpleIntegerProperty();
@@ -33,6 +35,7 @@ public class Instructor {
         this.subjectId = new SimpleIntegerProperty();
         this.subjectName = new SimpleStringProperty();
         this.createdAt = new SimpleObjectProperty<>();
+        this.imagePath = new SimpleStringProperty(); // Initialize image path
     }
 
     // Getters and Setters
@@ -83,6 +86,10 @@ public class Instructor {
     public LocalDateTime getCreatedAt() { return createdAt.get(); }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt.set(createdAt); }
     public SimpleObjectProperty<LocalDateTime> createdAtProperty() { return createdAt; }
+
+    public String getImagePath() { return imagePath.get(); }
+    public void setImagePath(String imagePath) { this.imagePath.set(imagePath); }
+    public SimpleStringProperty imagePathProperty() { return imagePath; }
 
     @Override
     public String toString() {
