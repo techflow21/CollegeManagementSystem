@@ -180,6 +180,51 @@ public class SubjectService {
         }
     }
 
+    // src/main/java/com/college/collegemanagementsystem/service/SubjectService.java
+
+    // Add this method to get subjects by class
+    public List<Subject> getSubjectsByClass(int classId) throws DatabaseException {
+        if (classId <= 0) {
+            throw new DatabaseException("Invalid class ID");
+        }
+
+        List<Subject> subjects = new ArrayList<>();
+        // This assumes you have a junction table or subjects are linked to classes
+        // Modify according to your actual database schema
+        String sql = """
+        SELECT DISTINCT s.id, s.subject_code, s.subject_name, s.description, s.credit_hours, s.created_at
+        FROM subjects s
+        JOIN classes c ON s.id = c.subject_id
+        WHERE c.id = ?
+        ORDER BY s.subject_name
+        """;
+
+        // If you don't have a direct link, you might need to adjust this query
+        // For now, let's return all subjects (you can modify this based on your schema)
+        sql = """
+        SELECT s.id, s.subject_code, s.subject_name, s.description, s.credit_hours, s.created_at
+        FROM subjects s
+        ORDER BY s.subject_name
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            // If you have class linking, uncomment next line:
+            // stmt.setInt(1, classId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Subject subject = mapResultSetToSubject(rs);
+                    subjects.add(subject);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching subjects by class", e);
+            throw new DatabaseException("Failed to retrieve subjects by class", e);
+        }
+        return subjects;
+    }
+
     private boolean subjectExists(int id, Connection conn) throws SQLException {
         String sql = "SELECT COUNT(*) FROM subjects WHERE id = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {

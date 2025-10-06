@@ -10,7 +10,78 @@
     <children>
         <Label text="Result Management" styleClass="form-title" />
 
-        <!-- Result Form -->
+        <!-- Class Selection Section -->
+        <HBox spacing="15" alignment="CENTER_LEFT" styleClass="selection-section">
+            <children>
+                <Label text="Select Class:" styleClass="form-label" />
+                <ComboBox fx:id="classCombo" styleClass="form-field" prefWidth="250" />
+                <Button fx:id="loadResultsButton" text="Load Results" onAction="#handleLoadResults"
+                        styleClass="form-button" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="saveAllButton" text="Save All Results" onAction="#handleSaveAllResults"
+                        styleClass="form-button save-button" />
+                <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh"
+                        styleClass="form-button" />
+            </children>
+            <padding>
+                <Insets top="10" bottom="10" />
+            </padding>
+        </HBox>
+
+        <!-- Results Table Section -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Student Results" styleClass="table-title" />
+                <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="studentIdCol" text="Student ID" prefWidth="100" />
+                        <TableColumn fx:id="studentNameCol" text="Student Name" prefWidth="180" />
+                        <TableColumn fx:id="subjectCol" text="Subject" prefWidth="150" />
+                        <TableColumn fx:id="testCol" text="Test (/10)" prefWidth="80" />
+                        <TableColumn fx:id="caCol" text="CA (/30)" prefWidth="80" />
+                        <TableColumn fx:id="examCol" text="Exam (/60)" prefWidth="80" />
+                        <TableColumn fx:id="totalCol" text="Total (/100)" prefWidth="80" />
+                        <TableColumn fx:id="gradeCol" text="Grade" prefWidth="60" />
+                        <TableColumn fx:id="actionsCol" text="Actions" prefWidth="120" />
+                    </columns>
+                </TableView>
+
+                <!-- Summary Section -->
+                <HBox spacing="20" styleClass="summary-section">
+                    <children>
+                        <Label fx:id="totalStudentsLabel" text="Total Students: 0" styleClass="summary-label" />
+                        <Label fx:id="averageScoreLabel" text="Class Average: 0.0%" styleClass="summary-label" />
+                        <Label fx:id="passRateLabel" text="Pass Rate: 0.0%" styleClass="summary-label" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="exportButton" text="Export Results" onAction="#handleExportResults"
+                                styleClass="form-button export-button" />
+                    </children>
+                    <padding>
+                        <Insets top="10" bottom="10" />
+                    </padding>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets top="20" bottom="20" left="20" right="20" />
+    </padding>
+</VBox>
+
+<!--
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.ResultController"
+      styleClass="form-container">
+    <children>
+        <Label text="Result Management" styleClass="form-title" />
+
+        &lt;!&ndash; Result Form &ndash;&gt;
         <GridPane hgap="10" vgap="10" styleClass="form-grid">
             <columnConstraints>
                 <ColumnConstraints hgrow="NEVER" minWidth="120" />
@@ -58,7 +129,7 @@
             </children>
         </GridPane>
 
-        <!-- Action Buttons -->
+        &lt;!&ndash; Action Buttons &ndash;&gt;
         <HBox spacing="10" alignment="CENTER" styleClass="button-container">
             <children>
                 <Button fx:id="createResultButton" text="Create Result" onAction="#handleCreateResult"
@@ -72,7 +143,7 @@
             </children>
         </HBox>
 
-        <!-- Results Table -->
+        &lt;!&ndash; Results Table &ndash;&gt;
         <VBox spacing="10" VBox.vgrow="ALWAYS">
             <children>
                 <Label text="Results List" styleClass="table-title" />
@@ -92,4 +163,5 @@
     <padding>
         <Insets top="20" bottom="20" left="20" right="20" />
     </padding>
-</VBox>
+</VBox>-->
+

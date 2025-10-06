@@ -6481,3 +6481,149 @@ java.lang.NullPointerException: Cannot invoke "javafx.scene.Scene.getWindow()" b
 2025-10-05 13:46:42.952 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Session updated successfully!
 2025-10-05 13:48:37.136 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.SessionService - Session 2024/2025 updated successfully
 2025-10-05 13:48:37.137 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Session updated successfully!
+2025-10-06 12:40:01.932 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-10-06 12:40:01.939 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.database.DatabaseInitializer - Column image_path exists in students
+2025-10-06 12:40:01.941 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.database.DatabaseInitializer - Column image_path exists in instructors
+2025-10-06 12:40:01.945 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-10-06 12:40:04.428 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-06 12:40:05.988 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseInitializer - Database tables created successfully
+2025-10-06 12:40:05.997 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.database.DatabaseInitializer - Column image_path exists in students
+2025-10-06 12:40:05.999 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.database.DatabaseInitializer - Column image_path exists in instructors
+2025-10-06 12:40:06.005 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.database.DatabaseManager - Database initialized successfully
+2025-10-06 12:40:07.183 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.MainApplication - Application started successfully
+2025-10-06 12:41:07.064 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.UserService - User admin authenticated successfully
+2025-10-06 12:41:07.070 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - User admin logged in
+2025-10-06 12:41:07.229 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.controller.DashboardController - Could not update window title
+java.lang.NullPointerException: Cannot invoke "javafx.scene.Scene.getWindow()" because the return value of "javafx.scene.layout.VBox.getScene()" is null
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.updateWindowTitle(DashboardController.java:1392) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.showDashboardContent(DashboardController.java:340) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.DashboardController.initialize(DashboardController.java:121) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2688) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2563) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531) [javafx-fxml-21.0.1-win.jar:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.LoginController.loadDashboard(LoginController.java:101) [classes/:?]
+	at CollegeManagementSystem/com.college.collegemanagementsystem.controller.LoginController.handleLogin(LoginController.java:82) [classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at com.sun.javafx.reflect.Trampoline.invoke(MethodUtil.java:65) [?:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at javafx.base/com.sun.javafx.reflect.MethodUtil.invoke(MethodUtil.java:112) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.fxml/com.sun.javafx.fxml.MethodHelper.invoke(MethodHelper.java:84) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$MethodHandler.invoke(FXMLLoader.java:1853) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.fxml/javafx.fxml.FXMLLoader$ControllerMethodEventHandler.handle(FXMLLoader.java:1726) [javafx-fxml-21.0.1-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:49) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Node.fireEvent(Node.java:9026) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.controls/javafx.scene.control.Button.fire(Button.java:203) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.behavior.ButtonBehavior.mouseReleased(ButtonBehavior.java:207) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.controls/com.sun.javafx.scene.control.inputmap.InputMap.handle(InputMap.java:274) [javafx-controls-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler$NormalEventHandlerRecord.handleBubblingEvent(CompositeEventHandler.java:247) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:80) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.CompositeEventDispatcher.dispatchBubblingEvent(CompositeEventDispatcher.java:59) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:56) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.base/javafx.event.Event.fireEvent(Event.java:199) [javafx-base-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$MouseHandler.process(Scene.java:4061) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene.processMouseEvent(Scene.java:1947) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/javafx.scene.Scene$ScenePeerListener.mouseEvent(Scene.java:2784) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:353) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler$MouseEventNotification.get(GlassViewEventHandler.java:255) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.QuantumToolkit.runWithoutRenderLock(QuantumToolkit.java:424) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.javafx.tk.quantum.GlassViewEventHandler.handleMouseEvent(GlassViewEventHandler.java:387) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.handleMouseEvent(View.java:573) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.View.notifyMouse(View.java:975) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication._runLoop(Native Method) [javafx-graphics-26-ea+7-win.jar:?]
+	at javafx.graphics/com.sun.glass.ui.win.WinApplication.lambda$runLoop$0(WinApplication.java:168) [javafx-graphics-26-ea+7-win.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+2025-10-06 12:41:07.236 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.controller.DashboardController - Dashboard content loaded successfully
+2025-10-06 12:41:08.510 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.controller.DashboardController - Dashboard loaded successfully
+2025-10-06 12:41:08.512 [JavaFX Application Thread] DEBUG com.college.collegemanagementsystem.controller.DashboardController - Window size set successfully: 1632.0x928.8000000000001
+2025-10-06 12:43:08.451 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:44:48.752 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:45:08.314 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:45:26.996 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:45:42.052 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing confirmation dialog: Confirm Save - Are you sure you want to save all results for this class?
+This will overwrite any existing results.
+2025-10-06 12:45:50.047 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:45:50.065 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:45:50.095 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:45:50.101 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Business Error - Marks Obtained must be a positive number
+2025-10-06 12:47:12.937 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:47:20.333 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:47:27.447 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:50:32.957 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:50:43.253 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:51:03.490 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:51:25.215 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:51:39.903 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing confirmation dialog: Confirm Deletion - Are you sure you want to delete result for student Bello Ahmed in Yoruba?
+2025-10-06 12:51:42.311 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Business Error - Invalid result ID
+2025-10-06 12:51:47.456 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing confirmation dialog: Confirm Deletion - Are you sure you want to delete result for student Bello Ahmed in Physics I?
+2025-10-06 12:51:52.207 [JavaFX Application Thread] WARN  com.college.collegemanagementsystem.util.AlertUtil - Showing error alert: Business Error - Invalid result ID
+2025-10-06 12:52:15.912 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:52:35.037 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:52:57.451 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:53:14.248 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:53:35.326 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:53:59.419 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:54:11.747 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:54:30.891 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:55:03.961 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:55:17.610 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:55:33.478 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:56:05.833 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:56:27.218 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:56:45.121 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:57:04.928 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:57:25.209 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - Result updated successfully!
+2025-10-06 12:57:32.611 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing confirmation dialog: Confirm Save - Are you sure you want to save all results for this class?
+This will overwrite any existing results.
+2025-10-06 12:57:36.092 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result updated successfully for student ID 2
+2025-10-06 12:57:36.116 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result updated successfully for student ID 2
+2025-10-06 12:57:36.131 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result updated successfully for student ID 2
+2025-10-06 12:57:36.161 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:57:36.183 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:57:36.204 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:57:36.235 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:57:36.251 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:57:36.275 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 2
+2025-10-06 12:57:36.301 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.322 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.351 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.366 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.389 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.411 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.428 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.457 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.476 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.service.ResultService - Result created successfully for student ID 3
+2025-10-06 12:57:36.476 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Success - All results saved successfully!
+2025-10-06 12:58:07.639 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: Export Results - Export functionality would be implemented here.
+Results would be exported to Excel/PDF format.
+2025-10-06 13:39:18.319 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.util.AlertUtil - Showing info alert: No Students - No students found in the selected class
+2025-10-06 13:39:38.556 [JavaFX Application Thread] INFO  com.college.collegemanagementsystem.security.SessionManager - Session expired for user admin

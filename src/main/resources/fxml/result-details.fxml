@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.college.collegemanagementsystem.controller.ResultDetailsController"
+      styleClass="result-details-container">
+    <children>
+        <Label text="Student Result Details" styleClass="form-title" />
+
+        <!-- Student Information -->
+        <GridPane hgap="15" vgap="15" styleClass="result-details-grid">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="140" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <children>
+                <Label text="Student ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <Label fx:id="studentIdLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       styleClass="result-details-field" />
+
+                <Label text="Student Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <Label fx:id="studentNameLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       styleClass="result-details-field" />
+
+                <Label text="Subject:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <Label fx:id="subjectNameLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       styleClass="result-details-field" />
+
+                <Label text="Test (/10):" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <TextField fx:id="testField" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                           styleClass="result-details-field" />
+
+                <Label text="CA (/30):" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <TextField fx:id="caField" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                           styleClass="result-details-field" />
+
+                <Label text="Exam (/60):" GridPane.rowIndex="5" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <TextField fx:id="examField" GridPane.rowIndex="5" GridPane.columnIndex="1"
+                           styleClass="result-details-field" />
+
+                <Label text="Total (/100):" GridPane.rowIndex="6" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <Label fx:id="totalLabel" GridPane.rowIndex="6" GridPane.columnIndex="1"
+                       styleClass="result-details-field" />
+
+                <Label text="Grade:" GridPane.rowIndex="7" GridPane.columnIndex="0"
+                       styleClass="result-details-label" />
+                <Label fx:id="gradeLabel" GridPane.rowIndex="7" GridPane.columnIndex="1"
+                       styleClass="result-details-field" />
+            </children>
+        </GridPane>
+
+        <!-- Action Buttons -->
+        <HBox spacing="15" alignment="CENTER" styleClass="button-container">
+            <children>
+                <Button fx:id="saveButton" text="Save Changes" onAction="#handleSave"
+                        styleClass="form-button save-button" />
+                <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel"
+                        styleClass="form-button cancel-button" />
+            </children>
+            <padding>
+                <Insets top="20" bottom="10" />
+            </padding>
+        </HBox>
+    </children>
+    <padding>
+        <Insets top="25" bottom="25" left="30" right="30" />
+    </padding>
+</VBox>

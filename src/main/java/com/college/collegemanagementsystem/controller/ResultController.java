@@ -1,3 +1,613 @@
+// src/main/java/com/college/collegemanagementsystem/controller/ResultController.java
+package com.college.collegemanagementsystem.controller;
+
+import com.college.collegemanagementsystem.exception.BusinessException;
+import com.college.collegemanagementsystem.exception.DatabaseException;
+import com.college.collegemanagementsystem.model.Result;
+import com.college.collegemanagementsystem.model.ResultRow;
+import com.college.collegemanagementsystem.model.Student;
+import com.college.collegemanagementsystem.model.Subject;
+import com.college.collegemanagementsystem.service.*;
+import com.college.collegemanagementsystem.util.AlertUtil;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.util.Callback;
+
+import java.net.URL;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.ResourceBundle;
+
+public class ResultController implements Initializable {
+    @FXML
+    private ComboBox<String> classCombo;
+    @FXML
+    private Button loadResultsButton;
+    @FXML
+    private Button saveAllButton;
+    @FXML
+    private Button refreshButton;
+    @FXML
+    private TableView<ResultRow> resultsTable;
+    @FXML
+    private TableColumn<ResultRow, String> studentIdCol;
+    @FXML
+    private TableColumn<ResultRow, String> studentNameCol;
+    @FXML
+    private TableColumn<ResultRow, String> subjectCol;
+    @FXML
+    private TableColumn<ResultRow, String> testCol;
+    @FXML
+    private TableColumn<ResultRow, String> caCol;
+    @FXML
+    private TableColumn<ResultRow, String> examCol;
+    @FXML
+    private TableColumn<ResultRow, String> totalCol;
+    @FXML
+    private TableColumn<ResultRow, String> gradeCol;
+    @FXML
+    private TableColumn<ResultRow, Void> actionsCol;
+    @FXML
+    private Label totalStudentsLabel;
+    @FXML
+    private Label averageScoreLabel;
+    @FXML
+    private Label passRateLabel;
+    @FXML
+    private Button exportButton;
+
+    private ClassService classService = new ClassService();
+    private StudentService studentService = new StudentService();
+    private SubjectService subjectService = new SubjectService();
+    private ResultService resultService = new ResultService();
+    private TermService termService = new TermService();
+    private SessionService sessionService = new SessionService();
+
+    private ObservableList<String> classNames = FXCollections.observableArrayList();
+    private ObservableList<ResultRow> resultRows = FXCollections.observableArrayList();
+    private Map<Integer, Map<Integer, Result>> existingResults = new HashMap<>();
+    private int selectedClassId = 0;
+    private int currentTermId = 0;
+    private int currentSessionId = 0;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        setupClassCombo();
+        setupTableColumns();
+        setupButtonStates();
+        loadClasses();
+        loadCurrentTermAndSession();
+    }
+
+    private void setupClassCombo() {
+        classCombo.setItems(classNames);
+    }
+
+    // In your ResultController.java, replace the cell factory setup with this corrected version:
+    private void setupTableColumns() {
+        studentIdCol.setCellValueFactory(new PropertyValueFactory<>("studentId"));
+        studentNameCol.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+        subjectCol.setCellValueFactory(new PropertyValueFactory<>("subjectName"));
+
+        // Test column - bind to test property (String) - FIXED
+        testCol.setCellValueFactory(new PropertyValueFactory<ResultRow, String>("test"));
+        testCol.setCellFactory(new Callback<TableColumn<ResultRow, String>, TableCell<ResultRow, String>>() {
+            @Override
+            public TableCell<ResultRow, String> call(TableColumn<ResultRow, String> param) {
+                return new EditingCell();
+            }
+        });
+
+        // CA column - bind to ca property (String) - FIXED
+        caCol.setCellValueFactory(new PropertyValueFactory<ResultRow, String>("ca"));
+        caCol.setCellFactory(new Callback<TableColumn<ResultRow, String>, TableCell<ResultRow, String>>() {
+            @Override
+            public TableCell<ResultRow, String> call(TableColumn<ResultRow, String> param) {
+                return new EditingCell();
+            }
+        });
+
+        // Exam column - bind to exam property (String) - FIXED
+        examCol.setCellValueFactory(new PropertyValueFactory<ResultRow, String>("exam"));
+        examCol.setCellFactory(new Callback<TableColumn<ResultRow, String>, TableCell<ResultRow, String>>() {
+            @Override
+            public TableCell<ResultRow, String> call(TableColumn<ResultRow, String> param) {
+                return new EditingCell();
+            }
+        });
+
+        // Total column - bind to total property (String)
+        totalCol.setCellValueFactory(new PropertyValueFactory<>("total"));
+
+        // Grade column - bind to grade property (String)
+        gradeCol.setCellValueFactory(new PropertyValueFactory<>("grade"));
+
+        // Action column with buttons - FIXED with proper generic typing
+        actionsCol.setCellFactory(new Callback<TableColumn<ResultRow, Void>, TableCell<ResultRow, Void>>() {
+            @Override
+            public TableCell<ResultRow, Void> call(TableColumn<ResultRow, Void> param) {
+                return new TableCell<ResultRow, Void>() {
+                    private final HBox container = new HBox(5);
+                    private final Button viewButton = createActionButton("👁", "view-button");
+                    private final Button editButton = createActionButton("✏", "edit-button");
+                    private final Button deleteButton = createActionButton("🗑", "delete-button");
+
+                    {
+                        container.setAlignment(Pos.CENTER);
+                        container.setPadding(new Insets(2));
+                        container.getChildren().addAll(viewButton, editButton, deleteButton);
+                    }
+
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (empty || getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                            setGraphic(null);
+                        } else {
+                            ResultRow resultRow = getTableView().getItems().get(getIndex());
+                            if (resultRow == null) {
+                                setGraphic(null);
+                            } else {
+                                viewButton.setOnAction(e -> handleViewResult(resultRow));
+                                editButton.setOnAction(e -> handleEditResult(resultRow));
+                                deleteButton.setOnAction(e -> handleDeleteResult(resultRow));
+                                setGraphic(container);
+                            }
+                        }
+                    }
+                };
+            }
+        });
+    }
+
+
+    private Button createActionButton(String text, String styleClass) {
+        Button button = new Button(text);
+        button.getStyleClass().addAll("action-button", styleClass);
+        button.setMinWidth(30);
+        button.setMaxWidth(40);
+        return button;
+    }
+
+    private void setupButtonStates() {
+        saveAllButton.setDisable(true);
+        exportButton.setDisable(true);
+    }
+
+    private void loadClasses() {
+        try {
+            classNames.clear();
+            var classes = classService.getAllClasses();
+            for (var clazz : classes) {
+                classNames.add(clazz.getClassName() + " (" + clazz.getClassCode() + ")");
+            }
+        } catch (DatabaseException e) {
+            AlertUtil.showError("Database Error", "Could not load classes: " + e.getMessage());
+        }
+    }
+
+    private void loadCurrentTermAndSession() {
+        try {
+            // Get current active term and session
+            var terms = termService.getActiveTerms();
+            if (!terms.isEmpty()) {
+                currentTermId = terms.get(0).getId();
+            }
+
+            var sessions = sessionService.getActiveSessions();
+            if (!sessions.isEmpty()) {
+                currentSessionId = sessions.get(0).getId();
+            }
+        } catch (DatabaseException e) {
+            AlertUtil.showError("Database Error", "Could not load current term/session: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    protected void handleLoadResults(ActionEvent event) {
+        String selectedClass = classCombo.getValue();
+        if (selectedClass == null || selectedClass.isEmpty()) {
+            AlertUtil.showError("Selection Error", "Please select a class");
+            return;
+        }
+
+        try {
+            selectedClassId = getClassIdByName(selectedClass);
+            if (selectedClassId <= 0) {
+                throw new BusinessException("Invalid class selection");
+            }
+
+            loadResultsForClass(selectedClassId);
+            saveAllButton.setDisable(false);
+            exportButton.setDisable(false);
+            updateSummary();
+
+        } catch (BusinessException e) {
+            AlertUtil.showError("Business Error", e.getMessage());
+        } catch (DatabaseException e) {
+            AlertUtil.showError("Database Error", "Failed to load results: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    protected void handleSaveAllResults(ActionEvent event) {
+        if (resultRows.isEmpty()) {
+            AlertUtil.showError("Data Error", "No results to save");
+            return;
+        }
+
+        boolean confirmed = AlertUtil.showConfirmation(
+                "Confirm Save",
+                "Are you sure you want to save all results for this class?\nThis will overwrite any existing results."
+        );
+
+        if (confirmed) {
+            try {
+                saveAllResults();
+                AlertUtil.showInfo("Success", "All results saved successfully!");
+                updateSummary();
+            } catch (BusinessException e) {
+                AlertUtil.showError("Business Error", e.getMessage());
+            } catch (DatabaseException e) {
+                AlertUtil.showError("Database Error", "Failed to save results: " + e.getMessage());
+            }
+        }
+    }
+
+    @FXML
+    protected void handleRefresh(ActionEvent event) {
+        if (selectedClassId > 0) {
+            try {
+                loadResultsForClass(selectedClassId);
+                updateSummary();
+            } catch (BusinessException | DatabaseException e) {
+                AlertUtil.showError("Error", "Failed to refresh results: " + e.getMessage());
+            }
+        } else {
+            loadClasses();
+            loadCurrentTermAndSession();
+        }
+    }
+
+    @FXML
+    protected void handleExportResults(ActionEvent event) {
+        AlertUtil.showInfo("Export Results", "Export functionality would be implemented here.\nResults would be exported to Excel/PDF format.");
+    }
+
+    private void handleViewResult(ResultRow resultRow) {
+        showResultDetails(resultRow, "View Result");
+    }
+
+    private void handleEditResult(ResultRow resultRow) {
+        showResultDetails(resultRow, "Edit Result");
+    }
+
+    private void handleDeleteResult(ResultRow resultRow) {
+        boolean confirmed = AlertUtil.showConfirmation(
+                "Confirm Deletion",
+                "Are you sure you want to delete result for student " +
+                        resultRow.getStudentName() + " in " + resultRow.getSubjectName() + "?"
+        );
+
+        if (confirmed) {
+            try {
+                resultService.deleteResult(resultRow.getResultId());
+                AlertUtil.showInfo("Success", "Result deleted successfully!");
+                loadResultsForClass(selectedClassId);
+                updateSummary();
+            } catch (BusinessException e) {
+                AlertUtil.showError("Business Error", e.getMessage());
+            } catch (DatabaseException e) {
+                AlertUtil.showError("Database Error", "Failed to delete result: " + e.getMessage());
+            }
+        }
+    }
+
+    private void showResultDetails(ResultRow resultRow, String title) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/result-details.fxml"));
+            VBox root = loader.load();
+
+            ResultDetailsController controller = loader.getController();
+            controller.setResultRow(resultRow);
+            controller.setTitle(title);
+
+            Dialog<Void> dialog = new Dialog<>();
+            dialog.setTitle(title);
+            dialog.setHeaderText("Student Result Details");
+            dialog.getDialogPane().setContent(root);
+            dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+            dialog.getDialogPane().setMinWidth(500);
+            dialog.getDialogPane().setMinHeight(400);
+
+            dialog.showAndWait();
+
+        } catch (Exception e) {
+            AlertUtil.showError("Error", "Could not load result details: " + e.getMessage());
+        }
+    }
+
+    private void loadResultsForClass(int classId) throws BusinessException, DatabaseException {
+        resultRows.clear();
+        existingResults.clear();
+
+        // Get students in the class
+        List<Student> students = studentService.getStudentsByClass(classId);
+        if (students.isEmpty()) {
+            AlertUtil.showInfo("No Students", "No students found in the selected class");
+            return;
+        }
+
+        // Get subjects for the class (assuming all students take same subjects)
+        List<Subject> subjects = subjectService.getSubjectsByClass(classId);
+
+        // Load existing results for each student-subject combination
+        for (Student student : students) {
+            Map<Integer, Result> studentResults = new HashMap<>();
+
+            for (Subject subject : subjects) {
+                try {
+                    Result existingResult = resultService.getResultByStudentSubjectTermSession(
+                            student.getId(), subject.getId(), currentTermId, currentSessionId
+                    );
+                    if (existingResult != null) {
+                        studentResults.put(subject.getId(), existingResult);
+                    }
+                } catch (Exception e) {
+                    // No existing result, will create new one
+                }
+            }
+
+            existingResults.put(student.getId(), studentResults);
+        }
+
+        // Create result rows for display
+        for (Student student : students) {
+            Map<Integer, Result> studentResults = existingResults.get(student.getId());
+
+            for (Subject subject : subjects) {
+                Result existingResult = studentResults != null ? studentResults.get(subject.getId()) : null;
+
+                ResultRow resultRow = new ResultRow();
+                resultRow.setStudentId(student.getStudentId());
+                resultRow.setStudentName(student.getFirstName() + " " + student.getLastName());
+                resultRow.setSubjectId(subject.getId());
+                resultRow.setSubjectName(subject.getSubjectName());
+                resultRow.setClassId(classId);
+                resultRow.setTermId(currentTermId);
+                resultRow.setSessionId(currentSessionId);
+
+                if (existingResult != null) {
+                    resultRow.setResultId(existingResult.getId());
+                    resultRow.setTest(String.valueOf(existingResult.getMarksObtained() * 0.1)); // Assuming test is 10% of total
+                    resultRow.setCa(String.valueOf(existingResult.getMarksObtained() * 0.3));   // Assuming CA is 30% of total
+                    resultRow.setExam(String.valueOf(existingResult.getMarksObtained() * 0.6)); // Assuming exam is 60% of total
+                    resultRow.setTotal(String.valueOf(existingResult.getMarksObtained()));
+                    resultRow.setGrade(existingResult.getGrade());
+                } else {
+                    resultRow.setTest("0");
+                    resultRow.setCa("0");
+                    resultRow.setExam("0");
+                    resultRow.setTotal("0");
+                    resultRow.setGrade("F");
+                }
+
+                resultRows.add(resultRow);
+            }
+        }
+
+        resultsTable.setItems(resultRows);
+    }
+
+    private void saveAllResults() throws BusinessException, DatabaseException {
+        for (ResultRow resultRow : resultRows) {
+            try {
+                double test = parseDouble(resultRow.getTest());
+                double ca = parseDouble(resultRow.getCa());
+                double exam = parseDouble(resultRow.getExam());
+                double total = test + ca + exam;
+
+                String grade = calculateGrade(total);
+
+                Result result = new Result();
+                result.setStudentId(getStudentIdByStudentId(resultRow.getStudentId()));
+                result.setSubjectId(resultRow.getSubjectId());
+                result.setTermId(resultRow.getTermId());
+                result.setSessionId(resultRow.getSessionId());
+                result.setClassId(resultRow.getClassId());
+                result.setMarksObtained(total);
+                result.setTotalMarks(100.0);
+                result.setGrade(grade);
+
+                if (resultRow.getResultId() > 0) {
+                    // Update existing result
+                    result.setId(resultRow.getResultId());
+                    resultService.updateResult(result);
+                } else {
+                    // Create new result
+                    resultService.createResult(result);
+                }
+
+                // Update the row with calculated values
+                resultRow.setTotal(String.valueOf(total));
+                resultRow.setGrade(grade);
+
+            } catch (NumberFormatException e) {
+                throw new BusinessException("Invalid number format in results for student " + resultRow.getStudentName());
+            }
+        }
+
+        // Refresh the table to show updated grades
+        resultsTable.refresh();
+    }
+
+    private void updateSummary() {
+        int totalStudents = resultRows.size();
+        double totalScore = 0;
+        int passedStudents = 0;
+
+        for (ResultRow row : resultRows) {
+            try {
+                double score = parseDouble(row.getTotal());
+                totalScore += score;
+                if (score >= 40) { // Pass mark is 40%
+                    passedStudents++;
+                }
+            } catch (NumberFormatException e) {
+                // Skip invalid scores
+            }
+        }
+
+        double averageScore = totalStudents > 0 ? totalScore / totalStudents : 0;
+        double passRate = totalStudents > 0 ? (passedStudents * 100.0) / totalStudents : 0;
+
+        totalStudentsLabel.setText("Total Students: " + totalStudents);
+        averageScoreLabel.setText(String.format("Class Average: %.1f%%", averageScore));
+        passRateLabel.setText(String.format("Pass Rate: %.1f%%", passRate));
+    }
+
+    private int getClassIdByName(String className) throws DatabaseException {
+        if (className == null || className.isEmpty()) return 0;
+        var classes = classService.getAllClasses();
+        for (var clazz : classes) {
+            String displayClass = clazz.getClassName() + " (" + clazz.getClassCode() + ")";
+            if (className.equals(displayClass)) {
+                return clazz.getId();
+            }
+        }
+        return 0;
+    }
+
+    private int getStudentIdByStudentId(String studentId) throws DatabaseException {
+        var students = studentService.getAllStudents();
+        for (var student : students) {
+            if (studentId.equals(student.getStudentId())) {
+                return student.getId();
+            }
+        }
+        return 0;
+    }
+
+    private double parseDouble(String value) throws NumberFormatException {
+        if (value == null || value.trim().isEmpty()) {
+            return 0.0;
+        }
+        return Double.parseDouble(value.trim());
+    }
+
+    private String calculateGrade(double total) {
+        if (total >= 75) return "A";
+        if (total >= 70) return "B";
+        if (total >= 60) return "C";
+        if (total >= 50) return "D";
+        if (total >= 40) return "E";
+        return "F";
+    }
+
+
+    // Make sure your EditingCell class is properly defined inside ResultController.java:
+    private static class EditingCell extends TableCell<ResultRow, String> {
+        private TextField textField;
+
+        public EditingCell() {
+            textField = new TextField();
+            textField.setMinWidth(60);
+
+            textField.setOnAction(evt -> {
+                commitEdit(textField.getText());
+            });
+
+            textField.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
+                if (!isNowFocused) {
+                    commitEdit(textField.getText());
+                }
+            });
+        }
+
+        @Override
+        public void startEdit() {
+            super.startEdit();
+            if (textField != null) {
+                textField.setText(getString());
+                setGraphic(textField);
+                setText(null);
+            }
+        }
+
+        @Override
+        public void cancelEdit() {
+            super.cancelEdit();
+            setText(getString());
+            setGraphic(null);
+        }
+
+        @Override
+        public void updateItem(String item, boolean empty) {
+            super.updateItem(item, empty);
+            if (empty) {
+                setText(null);
+                setGraphic(null);
+            } else {
+                if (isEditing()) {
+                    if (textField != null) {
+                        textField.setText(getString());
+                    }
+                    setText(null);
+                    setGraphic(textField);
+                } else {
+                    setText(getString());
+                    setGraphic(null);
+                }
+            }
+        }
+
+        public void commitEdit(String newText) {
+            if (newText != null && !newText.isEmpty()) {
+                try {
+                    double value = Double.parseDouble(newText);
+                    if (value < 0 || value > 100) {
+                        AlertUtil.showError("Validation Error", "Marks must be between 0 and 100");
+                        return;
+                    }
+                } catch (NumberFormatException e) {
+                    AlertUtil.showError("Validation Error", "Please enter a valid number");
+                    return;
+                }
+            }
+
+            // Update the item in the table
+            if (!isEditing() && !newText.equals(getItem())) {
+                super.commitEdit(newText);
+
+                // Update calculated fields (total and grade)
+                ResultRow resultRow = getTableView().getItems().get(getIndex());
+                if (resultRow != null) {
+                    resultRow.updateCalculatedFields();
+                    getTableView().refresh(); // Refresh to show updated total and grade
+                }
+            }
+        }
+
+        private String getString() {
+            return getItem() == null ? "" : getItem();
+        }
+    }
+}
+
+
+/*
 package com.college.collegemanagementsystem.controller;
 
 import com.college.collegemanagementsystem.exception.BusinessException;
@@ -494,4 +1104,4 @@ public class ResultController implements Initializable {
         }
         return null;
     }
-}
+}*/

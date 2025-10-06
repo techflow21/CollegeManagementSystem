@@ -316,6 +316,39 @@ public class StudentService {
         return data;
     }
 
+
+    public List<Student> getStudentsByClass(int classId) throws DatabaseException {
+        if (classId <= 0) {
+            throw new DatabaseException("Invalid class ID");
+        }
+
+        List<Student> students = new ArrayList<>();
+        String sql = """
+        SELECT s.id, s.student_id, s.first_name, s.last_name, s.date_of_birth, 
+               s.gender, s.address, s.phone, s.email, s.class_id, c.class_name, s.image_path, s.created_at
+        FROM students s
+        LEFT JOIN classes c ON s.class_id = c.id
+        WHERE s.class_id = ?
+        ORDER BY s.last_name, s.first_name
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, classId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Student student = mapResultSetToStudent(rs);
+                    students.add(student);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching students by class", e);
+            throw new DatabaseException("Failed to retrieve students by class", e);
+        }
+        return students;
+    }
+
     // Private helper methods
     private boolean studentExists(int id, Connection conn) throws SQLException {
         String sql = "SELECT COUNT(*) FROM students WHERE id = ?";

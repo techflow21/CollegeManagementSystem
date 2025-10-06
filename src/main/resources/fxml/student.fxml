@@ -39,7 +39,7 @@
                 <HBox alignment="CENTER" styleClass="pagination-container">
                     <children>
                         <Pagination fx:id="pagination" maxPageIndicatorCount="10" />
-                        <Button text="Refresh" onAction="#handleRefresh" styleClass="refresh-button" />
+                        <!--<Button text="Refresh" onAction="#handleRefresh" styleClass="refresh-button" />-->
                     </children>
                     <padding>
                         <Insets top="15" bottom="15" />

@@ -281,7 +281,7 @@ public class ResultService {
         return 0.0;
     }
 
-    private Result mapResultSetToResult(ResultSet rs) throws SQLException {
+    /*private Result mapResultSetToResult(ResultSet rs) throws SQLException {
         Result result = new Result();
         result.setId(rs.getInt("id"));
         result.setStudentId(rs.getInt("student_id"));
@@ -299,7 +299,290 @@ public class ResultService {
         result.setGrade(rs.getString("grade"));
         result.setCreatedAt(rs.getString("created_at"));
         return result;
+    }*/
+
+
+    // src/main/java/com/college/collegemanagementsystem/service/ResultService.java
+
+    // Add this method to your ResultService class:
+    public Result getResultByStudentSubjectTermSession(int studentId, int subjectId, int termId, int sessionId)
+            throws BusinessException, DatabaseException {
+
+        if (studentId <= 0) {
+            throw new BusinessException("Invalid student ID");
+        }
+        if (subjectId <= 0) {
+            throw new BusinessException("Invalid subject ID");
+        }
+        if (termId <= 0) {
+            throw new BusinessException("Invalid term ID");
+        }
+        if (sessionId <= 0) {
+            throw new BusinessException("Invalid session ID");
+        }
+
+        String sql = """
+        SELECT r.id, r.student_id, r.subject_id, r.term_id, r.session_id, r.class_id,
+               r.marks_obtained, r.total_marks, r.grade, r.created_at,
+               s.first_name, s.last_name, sub.subject_name, t.term_name, 
+               ses.session_name, c.class_name
+        FROM results r
+        LEFT JOIN students s ON r.student_id = s.id
+        LEFT JOIN subjects sub ON r.subject_id = sub.id
+        LEFT JOIN terms t ON r.term_id = t.id
+        LEFT JOIN sessions ses ON r.session_id = ses.id
+        LEFT JOIN classes c ON r.class_id = c.id
+        WHERE r.student_id = ? AND r.subject_id = ? AND r.term_id = ? AND r.session_id = ?
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, studentId);
+            stmt.setInt(2, subjectId);
+            stmt.setInt(3, termId);
+            stmt.setInt(4, sessionId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return mapResultSetToResult(rs);
+                } else {
+                    return null; // No result found for this combination
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching result by student, subject, term, and session", e);
+            throw new DatabaseException("Failed to retrieve result", e);
+        }
     }
+
+    // Also add this method for getting results by student and session (useful for report cards):
+    public List<Result> getResultsByStudentAndSession(int studentId, int sessionId)
+            throws DatabaseException {
+
+        List<Result> results = new ArrayList<>();
+        String sql = """
+        SELECT r.id, r.student_id, r.subject_id, r.term_id, r.session_id, r.class_id,
+               r.marks_obtained, r.total_marks, r.grade, r.created_at,
+               s.first_name, s.last_name, sub.subject_name, t.term_name, 
+               ses.session_name, c.class_name
+        FROM results r
+        LEFT JOIN students s ON r.student_id = s.id
+        LEFT JOIN subjects sub ON r.subject_id = sub.id
+        LEFT JOIN terms t ON r.term_id = t.id
+        LEFT JOIN sessions ses ON r.session_id = ses.id
+        LEFT JOIN classes c ON r.class_id = c.id
+        WHERE r.student_id = ? AND r.session_id = ?
+        ORDER BY sub.subject_name
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, studentId);
+            stmt.setInt(2, sessionId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    results.add(mapResultSetToResult(rs));
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching results by student and session", e);
+            throw new DatabaseException("Failed to retrieve results", e);
+        }
+        return results;
+    }
+
+    // Add this method for getting average performance by subject:
+    /*public List<Object[]> getAveragePerformanceBySubject() throws DatabaseException {
+        List<Object[]> data = new ArrayList<>();
+        String sql = """
+        SELECT sub.subject_name, AVG((r.marks_obtained / r.total_marks) * 100) as average_score
+        FROM results r
+        JOIN subjects sub ON r.subject_id = sub.id
+        GROUP BY sub.id, sub.subject_name
+        ORDER BY average_score DESC
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                data.add(new Object[]{
+                        rs.getString("subject_name"),
+                        rs.getDouble("average_score")
+                });
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching average performance by subject", e);
+            throw new DatabaseException("Failed to fetch average performance", e);
+        }
+        return data;
+    }*/
+
+    // Add this method for getting enrollment trend:
+    public List<Object[]> getEnrollmentTrend() throws DatabaseException {
+        List<Object[]> data = new ArrayList<>();
+        String sql = """
+        SELECT strftime('%Y-%m', created_at) as month, COUNT(*) as count
+        FROM students 
+        WHERE created_at >= date('now', '-6 months')
+        GROUP BY strftime('%Y-%m', created_at)
+        ORDER BY month
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                data.add(new Object[]{
+                        rs.getString("month"),
+                        rs.getInt("count")
+                });
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching enrollment trend", e);
+            throw new DatabaseException("Failed to fetch enrollment trend", e);
+        }
+        return data;
+    }
+
+    // Add this method for getting recent students:
+    /*public List<Student> getRecentStudents(int limit) throws DatabaseException {
+        List<Student> students = new ArrayList<>();
+        String sql = """
+        SELECT s.id, s.student_id, s.first_name, s.last_name, s.date_of_birth,
+               s.gender, s.address, s.phone, s.email, s.class_id, c.class_name, s.image_path, s.created_at
+        FROM students s
+        LEFT JOIN classes c ON s.class_id = c.id
+        ORDER BY s.created_at DESC
+        LIMIT ?
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, limit);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Student student = mapResultSetToStudent(rs);
+                    students.add(student);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching recent students", e);
+            throw new DatabaseException("Failed to retrieve recent students", e);
+        }
+        return students;
+    }
+
+    // Add this method for getting recent instructors/teachers:
+    public List<Instructor> getRecentTeachers(int limit) throws DatabaseException {
+        List<Instructor> instructors = new ArrayList<>();
+        String sql = """
+        SELECT t.id, t.teacher_id, t.first_name, t.last_name, t.date_of_birth,
+               t.gender, t.address, t.phone, t.email, t.subject_id, s.subject_name, t.image_path, t.created_at
+        FROM instructors t
+        LEFT JOIN subjects s ON t.subject_id = s.id
+        ORDER BY t.created_at DESC
+        LIMIT ?
+        """;
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, limit);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Instructor instructor = mapResultSetToInstructor(rs);
+                    instructors.add(instructor);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Database error while fetching recent instructors", e);
+            throw new DatabaseException("Failed to retrieve recent instructors", e);
+        }
+        return instructors;
+    }*/
+
+    // Helper methods (make sure these exist in your service class):
+    /*private Student mapResultSetToStudent(ResultSet rs) throws SQLException {
+        Student student = new Student();
+        student.setId(rs.getInt("id"));
+        student.setStudentId(rs.getString("student_id"));
+        student.setFirstName(rs.getString("first_name"));
+        student.setLastName(rs.getString("last_name"));
+        student.setDateOfBirth(rs.getDate("date_of_birth") != null ?
+                rs.getDate("date_of_birth").toLocalDate() : null);
+        student.setGender(rs.getString("gender"));
+        student.setAddress(rs.getString("address"));
+        student.setPhone(rs.getString("phone"));
+        student.setEmail(rs.getString("email"));
+        student.setClassId(rs.getInt("class_id"));
+        student.setClassName(rs.getString("class_name"));
+        student.setImagePath(rs.getString("image_path"));
+
+        Timestamp createdAtTimestamp = rs.getTimestamp("created_at");
+        if (createdAtTimestamp != null) {
+            student.setCreatedAt(createdAtTimestamp.toLocalDateTime());
+        }
+
+        return student;
+    }
+
+    private Instructor mapResultSetToInstructor(ResultSet rs) throws SQLException {
+        Instructor instructor = new Instructor();
+        instructor.setId(rs.getInt("id"));
+        instructor.setTeacherId(rs.getString("teacher_id"));
+        instructor.setFirstName(rs.getString("first_name"));
+        instructor.setLastName(rs.getString("last_name"));
+        instructor.setDateOfBirth(rs.getDate("date_of_birth") != null ?
+                rs.getDate("date_of_birth").toLocalDate() : null);
+        instructor.setGender(rs.getString("gender"));
+        instructor.setAddress(rs.getString("address"));
+        instructor.setPhone(rs.getString("phone"));
+        instructor.setEmail(rs.getString("email"));
+        instructor.setSubjectId(rs.getInt("subject_id"));
+        instructor.setSubjectName(rs.getString("subject_name"));
+        instructor.setImagePath(rs.getString("image_path"));
+
+        Timestamp createdAtTimestamp = rs.getTimestamp("created_at");
+        if (createdAtTimestamp != null) {
+            instructor.setCreatedAt(createdAtTimestamp.toLocalDateTime());
+        }
+
+        return instructor;
+    }*/
+
+    private Result mapResultSetToResult(ResultSet rs) throws SQLException {
+        Result result = new Result();
+        result.setId(rs.getInt("id"));
+        result.setStudentId(rs.getInt("student_id"));
+        result.setSubjectId(rs.getInt("subject_id"));
+        result.setTermId(rs.getInt("term_id"));
+        result.setSessionId(rs.getInt("session_id"));
+        result.setClassId(rs.getInt("class_id"));
+        result.setMarksObtained(rs.getDouble("marks_obtained"));
+        result.setTotalMarks(rs.getDouble("total_marks"));
+        result.setGrade(rs.getString("grade"));
+
+        // Set related data
+        result.setStudentName(rs.getString("first_name") + " " + rs.getString("last_name"));
+        result.setSubjectName(rs.getString("subject_name"));
+        result.setTermName(rs.getString("term_name"));
+        result.setSessionName(rs.getString("session_name"));
+        result.setClassName(rs.getString("class_name"));
+
+        Timestamp createdAtTimestamp = rs.getTimestamp("created_at");
+        if (createdAtTimestamp != null) {
+            //result.setCreatedAt(createdAtTimestamp.toLocalDateTime());
+            result.setCreatedAt(rs.getString("created_at"));
+        }
+
+        return result;
+    }
+
 
     private void validateResult(Result result) throws BusinessException {
         // Required fields
