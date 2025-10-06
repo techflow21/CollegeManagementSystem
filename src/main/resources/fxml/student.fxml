@@ -8,7 +8,6 @@
       fx:controller="com.college.collegemanagementsystem.controller.StudentController"
       styleClass="students-container">
     <children>
-        <!-- Header with Search and Add Button -->
         <HBox spacing="15" alignment="CENTER_RIGHT" styleClass="header-section">
             <children>
                 <TextField fx:id="searchField" promptText="Search students..."
