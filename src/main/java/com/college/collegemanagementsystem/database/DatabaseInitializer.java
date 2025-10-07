@@ -16,7 +16,7 @@ public class DatabaseInitializer {
 
     public static void initializeDatabase(Connection conn) throws SQLException {
         createTables(conn);
-        addMissingColumns(conn); // Add this line
+        addMissingColumns(conn);
         insertDefaultData(conn);
     }
 
@@ -203,13 +203,8 @@ public class DatabaseInitializer {
     }
 
     private static void insertDefaultData(Connection conn) throws SQLException {
-        // Insert default admin user if not exists
         insertDefaultAdmin(conn);
-
-        // Insert sample subjects if none exist
         insertSampleSubjects(conn);
-
-        // Insert sample sessions if none exist
         insertSampleSessions(conn);
     }
 
@@ -221,7 +216,7 @@ public class DatabaseInitializer {
                 String insertAdmin = "INSERT INTO users (username, password, role) VALUES (?, ?, ?)";
                 try (PreparedStatement insertStmt = conn.prepareStatement(insertAdmin)) {
                     insertStmt.setString(1, "admin");
-                    insertStmt.setString(2, PasswordUtil.hashPassword("admin123"));
+                    insertStmt.setString(2, PasswordUtil.hashPassword("Admin@123"));
                     insertStmt.setString(3, "ADMIN");
                     insertStmt.executeUpdate();
                     logger.info("Default admin user created");
@@ -236,11 +231,8 @@ public class DatabaseInitializer {
              ResultSet rs = stmt.executeQuery()) {
             if (rs.getInt(1) == 0) {
                 String[] subjects = {
-                        "MATH101", "Mathematics I",
-                        "ENG101", "English Composition",
-                        "PHY101", "Physics I",
-                        "CHEM101", "Chemistry I",
-                        "CS101", "Computer Science I"
+                        "MTH", "Mathematics",
+                        "ENG", "English"
                 };
 
                 String insertSubject = "INSERT INTO subjects (subject_code, subject_name, credit_hours) VALUES (?, ?, ?)";

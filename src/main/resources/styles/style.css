@@ -633,27 +633,27 @@
 }
 
 .export-button {
-    -fx-background-color: linear-gradient(90deg, #36b9cc, #1cc88a);
+    -fx-background-color: #36b9cc;
 }
 
 .export-button:hover {
-    -fx-background-color: linear-gradient(90deg, #2a9dbf, #17a572);
+    -fx-background-color: #2a9dbf;
 }
 
 .save-button {
-    -fx-background-color: linear-gradient(90deg, #1cc88a, #17a572);
+    -fx-background-color: #1cc88a;
 }
 
 .save-button:hover {
-    -fx-background-color: linear-gradient(90deg, #17a572, #138a5f);
+    -fx-background-color: #17a572;
 }
 
 .refresh-button {
-    -fx-background-color: linear-gradient(90deg, #4e73df, #3a5fcf);
+    -fx-background-color: #4e73df;
 }
 
 .refresh-button:hover {
-    -fx-background-color: linear-gradient(90deg, #3a5fcf, #2c4ab0);
+    -fx-background-color: #3a5fcf;
 }
 
 /* Result Table Styles */

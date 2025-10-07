@@ -94,8 +94,133 @@ public class ResultController implements Initializable {
         classCombo.setItems(classNames);
     }
 
-    // In your ResultController.java, replace the cell factory setup with this corrected version:
+    // In your StudentController.java, add this method:
     private void setupTableColumns() {
+        studentIdCol.setCellValueFactory(new PropertyValueFactory<>("studentId"));
+        studentNameCol.setCellValueFactory(new PropertyValueFactory<>("studentName"));
+        subjectCol.setCellValueFactory(new PropertyValueFactory<>("subjectName"));
+
+        // Test column with proper formatting
+        testCol.setCellValueFactory(new PropertyValueFactory<>("test"));
+        testCol.setCellFactory(new Callback<TableColumn<ResultRow, String>, TableCell<ResultRow, String>>() {
+            @Override
+            public TableCell<ResultRow, String> call(TableColumn<ResultRow, String> param) {
+                return new EditingCell();
+            }
+        });
+
+        // CA column with proper formatting
+        caCol.setCellValueFactory(new PropertyValueFactory<>("ca"));
+        caCol.setCellFactory(new Callback<TableColumn<ResultRow, String>, TableCell<ResultRow, String>>() {
+            @Override
+            public TableCell<ResultRow, String> call(TableColumn<ResultRow, String> param) {
+                return new EditingCell();
+            }
+        });
+
+        // Exam column with proper formatting
+        examCol.setCellValueFactory(new PropertyValueFactory<>("exam"));
+        examCol.setCellFactory(new Callback<TableColumn<ResultRow, String>, TableCell<ResultRow, String>>() {
+            @Override
+            public TableCell<ResultRow, String> call(TableColumn<ResultRow, String> param) {
+                return new EditingCell();
+            }
+        });
+
+        // Total column
+        totalCol.setCellValueFactory(new PropertyValueFactory<>("total"));
+
+        // Grade column
+        gradeCol.setCellValueFactory(new PropertyValueFactory<>("grade"));
+
+        // Action column
+        actionsCol.setCellFactory(new Callback<TableColumn<ResultRow, Void>, TableCell<ResultRow, Void>>() {
+            @Override
+            public TableCell<ResultRow, Void> call(TableColumn<ResultRow, Void> param) {
+                return new TableCell<ResultRow, Void>() {
+                    private final HBox container = new HBox(5);
+                    private final Button viewButton = createActionButton("👁", "view-button");
+                    private final Button editButton = createActionButton("✏", "edit-button");
+                    private final Button deleteButton = createActionButton("🗑", "delete-button");
+
+                    {
+                        container.setAlignment(Pos.CENTER);
+                        container.setPadding(new Insets(2));
+                        container.getChildren().addAll(viewButton, editButton, deleteButton);
+                    }
+
+                    @Override
+                    protected void updateItem(Void item, boolean empty) {
+                        super.updateItem(item, empty);
+
+                        if (empty || getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                            setGraphic(null);
+                        } else {
+                            ResultRow resultRow = getTableView().getItems().get(getIndex());
+                            if (resultRow == null) {
+                                setGraphic(null);
+                            } else {
+                                viewButton.setOnAction(e -> handleViewResult(resultRow));
+                                editButton.setOnAction(e -> handleEditResult(resultRow));
+                                deleteButton.setOnAction(e -> handleDeleteResult(resultRow));
+                                setGraphic(container);
+                            }
+                        }
+                    }
+                };
+            }
+        });
+    }
+
+    // Update your saveAllResults method to format values before saving:
+    private void saveAllResults() throws BusinessException, DatabaseException {
+        for (ResultRow resultRow : resultRows) {
+            try {
+                // Format input values before saving
+                resultRow.formatInputValues();
+
+                double test = parseDouble(resultRow.getTest());
+                double ca = parseDouble(resultRow.getCa());
+                double exam = parseDouble(resultRow.getExam());
+                double total = test + ca + exam;
+
+                String grade = calculateGrade(total);
+
+                Result result = new Result();
+                result.setStudentId(getStudentIdByStudentId(resultRow.getStudentId()));
+                result.setSubjectId(resultRow.getSubjectId());
+                result.setTermId(resultRow.getTermId());
+                result.setSessionId(resultRow.getSessionId());
+                result.setClassId(resultRow.getClassId());
+                result.setMarksObtained(total);
+                result.setTotalMarks(100.0);
+                result.setGrade(grade);
+
+                if (resultRow.getResultId() > 0) {
+                    // Update existing result
+                    result.setId(resultRow.getResultId());
+                    resultService.updateResult(result);
+                } else {
+                    // Create new result
+                    resultService.createResult(result);
+                }
+
+                // Update the row with calculated values
+                resultRow.setTotal(String.format("%.1f", total));
+                resultRow.setGrade(grade);
+
+            } catch (NumberFormatException e) {
+                throw new BusinessException("Invalid number format in results for student " + resultRow.getStudentName());
+            }
+        }
+
+        // Refresh the table to show updated grades
+        resultsTable.refresh();
+    }
+
+
+    // In your ResultController.java, replace the cell factory setup with this corrected version:
+    /*private void setupTableColumns() {
         studentIdCol.setCellValueFactory(new PropertyValueFactory<>("studentId"));
         studentNameCol.setCellValueFactory(new PropertyValueFactory<>("studentName"));
         subjectCol.setCellValueFactory(new PropertyValueFactory<>("subjectName"));
@@ -171,7 +296,7 @@ public class ResultController implements Initializable {
             }
         });
     }
-
+*/
 
     private Button createActionButton(String text, String styleClass) {
         Button button = new Button(text);
@@ -411,7 +536,8 @@ public class ResultController implements Initializable {
         resultsTable.setItems(resultRows);
     }
 
-    private void saveAllResults() throws BusinessException, DatabaseException {
+
+    /*private void saveAllResults() throws BusinessException, DatabaseException {
         for (ResultRow resultRow : resultRows) {
             try {
                 double test = parseDouble(resultRow.getTest());
@@ -452,7 +578,7 @@ public class ResultController implements Initializable {
         // Refresh the table to show updated grades
         resultsTable.refresh();
     }
-
+*/
     private void updateSummary() {
         int totalStudents = resultRows.size();
         double totalScore = 0;

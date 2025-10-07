@@ -715,69 +715,6 @@ public class DashboardController {
         }
     }
 
-    /*private void loadChartData() {
-        try {
-            // Load enrollment data for line chart
-            if (enrollmentLineChart != null) {
-                XYChart.Series<String, Number> enrollmentSeries = new XYChart.Series<>();
-                enrollmentSeries.setName("Enrollments");
-
-                try {
-                    List<Object[]> enrollmentData = studentService.getEnrollmentTrend();
-                    for (Object[] data : enrollmentData) {
-                        String month = (String) data[0];
-                        Number count = (Number) data[1];
-                        String formattedMonth = formatYearMonth(month);
-                        enrollmentSeries.getData().add(new XYChart.Data<>(formattedMonth, count));
-                    }
-                    enrollmentLineChart.getData().add(enrollmentSeries);
-                    addLineChartTooltips(enrollmentSeries);
-                } catch (Exception e) {
-                    logger.warn("Could not load enrollment trend data: {}", e.getMessage());
-                }
-            }
-
-            // Load performance data for bar chart
-            if (performanceBarChart != null) {
-                XYChart.Series<String, Number> performanceSeries = new XYChart.Series<>();
-                performanceSeries.setName("Performance");
-
-                try {
-                    List<Object[]> performanceData = resultService.getAveragePerformanceBySubject();
-                    String[] colors = {"#4e73df", "#1cc88a", "#36b9cc", "#f6c23e", "#e74a3b",
-                            "#9d53d8", "#375a7f", "#2ecc71", "#e67e22", "#9b59b6"};
-
-                    int colorIndex = 0;
-                    for (Object[] data : performanceData) {
-                        String subject = (String) data[0];
-                        Number average = (Number) data[1];
-                        String displaySubject = subject.length() > 15 ? subject.substring(0, 12) + "..." : subject;
-
-                        XYChart.Data<String, Number> chartData = new XYChart.Data<>(displaySubject, average);
-                        performanceSeries.getData().add(chartData);
-
-                        final int currentColorIndex = colorIndex;
-                        if (currentColorIndex < colors.length) {
-                            chartData.nodeProperty().addListener((obs, oldNode, newNode) -> {
-                                if (newNode != null) {
-                                    String barColor = colors[currentColorIndex % colors.length];
-                                    newNode.setStyle("-fx-bar-fill: " + barColor + ";");
-                                }
-                            });
-                        }
-                        colorIndex++;
-                    }
-                    performanceBarChart.getData().add(performanceSeries);
-                    addBarChartTooltips(performanceSeries);
-                } catch (Exception e) {
-                    logger.warn("Could not load performance data: {}", e.getMessage());
-                }
-            }
-        } catch (Exception e) {
-            logger.error("Error loading chart data", e);
-            AlertUtil.showError("Data Error", "Could not load chart data");
-        }
-    }*/
 
     // Fix the loadChartData method:
     private void loadChartData() {
@@ -900,34 +837,6 @@ public class DashboardController {
         return yearMonth;
     }
 
-    /*private void loadTableData() {
-        try {
-            // Load students
-            studentData.clear();
-            try {
-                List<Student> students = studentService.getRecentStudents(50);
-                studentData.addAll(students);
-            } catch (Exception e) {
-                logger.warn("Could not load recent students: {}", e.getMessage());
-            }
-            updateStudentPagination();
-
-            // Load teachers
-            teacherData.clear();
-            try {
-                List<Instructor> teachers = instructorService.getRecentInstructors(50);
-                teacherData.addAll(teachers);
-            } catch (Exception e) {
-                logger.warn("Could not load recent teachers: {}", e.getMessage());
-            }
-            updateTeacherPagination();
-        } catch (Exception e) {
-            logger.error("Error loading table data", e);
-            AlertUtil.showError("Data Error", "Could not load table data");
-        }
-    }*/
-
-
     // Fix the loadTableData method:
     private void loadTableData() {
         try {
@@ -959,36 +868,6 @@ public class DashboardController {
         }
     }
 
-    // Fix the setupSearchFields method:
-    /*private void setupSearchFields() {
-        try {
-            if (studentSearchField != null) {
-                studentSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterStudents());
-            }
-            if (teacherSearchField != null) {
-                teacherSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterTeachers());
-            }
-        } catch (Exception e) {
-            logger.warn("Could not setup search fields", e);
-        }
-    }*/
-
-// Fix the setupPagination method:
-/*private void setupPagination() {
-    try {
-        if (studentPagination != null) {
-            studentPagination.currentPageIndexProperty().addListener((obs, oldVal, newVal) -> updateStudentTable());
-        }
-        if (teacherPagination != null) {
-            teacherPagination.currentPageIndexProperty().addListener((obs, oldVal, newVal) -> updateTeacherTable());
-        }
-    } catch (Exception e) {
-        logger.warn("Could not setup pagination", e);
-    }
-}*/
-
-
-    // In DashboardController.java, replace the filterStudents method:
     private void filterStudents() {
         try {
             // Safe null checking for all UI components
@@ -1122,7 +1001,6 @@ public class DashboardController {
         }
     }
 
-    // In DashboardController.java, update setupDatePickers method:
     private void setupDatePickers() {
         try {
             // Safe null checking
