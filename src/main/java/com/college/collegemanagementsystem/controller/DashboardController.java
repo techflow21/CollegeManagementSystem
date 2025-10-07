@@ -145,39 +145,6 @@ public class DashboardController {
         }
     }
 
-    /*private void setupWindowSizeWhenReady() {
-        javafx.application.Platform.runLater(() -> {
-            try {
-                Stage stage = (Stage) menuContainer.getScene().getWindow();
-                Screen screen = Screen.getPrimary();
-                javafx.geometry.Rectangle2D bounds = screen.getVisualBounds();
-
-                double windowWidth = bounds.getWidth() * 0.85;
-                double windowHeight = bounds.getHeight() * 0.90;
-
-                stage.setMinWidth(1100);
-                stage.setMinHeight(750);
-                stage.setWidth(windowWidth);
-                stage.setHeight(windowHeight);
-
-                stage.setX(bounds.getMinX() + (bounds.getWidth() - windowWidth) / 2);
-                stage.setY(bounds.getMinY() + (bounds.getHeight() - windowHeight) / 2);
-
-            } catch (Exception e) {
-                logger.warn("Could not set window size", e);
-                try {
-                    Stage stage = (Stage) menuContainer.getScene().getWindow();
-                    stage.setMinWidth(1100);
-                    stage.setMinHeight(750);
-                    stage.setWidth(1200);
-                    stage.setHeight(850);
-                } catch (Exception ex) {
-                    logger.warn("Could not set fallback window size", ex);
-                }
-            }
-        });
-    }*/
-
     private void setupWindowSizeWhenReady() {
         // Use Platform.runLater with proper null checking
         javafx.application.Platform.runLater(() -> {
@@ -283,30 +250,6 @@ public class DashboardController {
         }
     }
 
-    /*private void showDashboardContent() {
-        if (!dashboardContentLoaded) {
-            createDashboardContentStructure();
-            dashboardContentLoaded = true;
-        }
-
-        mainContentArea.getChildren().clear();
-        mainContentArea.getChildren().addAll(
-                createMetricsSection(),
-                createChartsSection(),
-                createStudentsTableSection(),
-                createTeachersTableSection()
-        );
-
-        loadMetrics();
-        clearCharts();
-        loadChartData();
-        loadTableData();
-        setupDatePickers();
-        setupSearchFields();
-        setupPagination();
-        resetFilters();
-        updateWindowTitle("College Management System - Dashboard");
-    }*/
 
     private void showDashboardContent() {
         try {
@@ -560,70 +503,6 @@ public class DashboardController {
     private LineChart<String, Number> enrollmentLineChart;
     private BarChart<String, Number> performanceBarChart;
 
-    /*private void loadMetrics() {
-        try {
-            if (metricsContainer != null) {
-                metricsContainer.getChildren().clear();
-
-                int totalStudents = 0;
-                int totalTeachers = 0;
-                int totalSubjects = 0;
-                int activeSessions = 0;
-
-                try {
-                    totalStudents = studentService.getTotalStudents();
-                } catch (Exception e) {
-                    logger.warn("Could not load student count: {}", e.getMessage());
-                    totalStudents = 0;
-                }
-
-                try {
-                    totalTeachers = instructorService.getTotalInstructors();
-                } catch (Exception e) {
-                    logger.warn("Could not load instructor count: {}", e.getMessage());
-                    totalTeachers = 0;
-                }
-
-                try {
-                    totalSubjects = subjectService.getTotalSubjects();
-                } catch (Exception e) {
-                    logger.warn("Could not load subject count: {}", e.getMessage());
-                    totalSubjects = 0;
-                }
-
-                try {
-                    activeSessions = sessionService.getActiveSessionsCount();
-                } catch (Exception e) {
-                    logger.warn("Could not load session count: {}", e.getMessage());
-                    activeSessions = 0;
-                }
-
-                createMetricCard("Total Students", String.valueOf(totalStudents), "students-icon");
-                createMetricCard("Total Instructors", String.valueOf(totalTeachers), "teachers-icon");
-                createMetricCard("Total Subjects", String.valueOf(totalSubjects), "subjects-icon");
-                createMetricCard("Active Sessions", String.valueOf(activeSessions), "sessions-icon");
-            }
-        } catch (Exception e) {
-            logger.error("Error loading metrics", e);
-            AlertUtil.showError("Data Error", "Could not load dashboard metrics");
-        }
-    }
-
-    private void createMetricCard(String title, String value, String iconStyle) {
-        VBox card = new VBox(12);
-        card.getStyleClass().add("metric-card");
-        card.getStyleClass().add(iconStyle);
-        card.setPrefSize(220, 130);
-
-        Label titleLabel = new Label(title);
-        titleLabel.getStyleClass().add("metric-title");
-
-        Label valueLabel = new Label(value);
-        valueLabel.getStyleClass().add("metric-value");
-
-        card.getChildren().addAll(titleLabel, valueLabel);
-        metricsContainer.getChildren().add(card);
-    }*/
 
     // Fix the loadMetrics method:
     private void loadMetrics() {
@@ -1116,139 +995,6 @@ public class DashboardController {
         }
     }
 
-// Fix the resetFilters method:
-/*private void resetFilters() {
-    try {
-        if (studentSearchField != null) studentSearchField.clear();
-        if (teacherSearchField != null) teacherSearchField.clear();
-        if (startDatePicker != null) startDatePicker.setValue(LocalDate.now().minusDays(30));
-        if (endDatePicker != null) endDatePicker.setValue(LocalDate.now());
-    } catch (Exception e) {
-        logger.warn("Could not reset filters", e);
-    }
-}*/
-
-    /*private void setupDatePickers() {
-        // Set default date range to last 30 days
-        endDatePicker.setValue(LocalDate.now());
-        startDatePicker.setValue(LocalDate.now().minusDays(30));
-
-        startDatePicker.valueProperty().addListener((obs, oldVal, newVal) -> filterTables());
-        endDatePicker.valueProperty().addListener((obs, oldVal, newVal) -> filterTables());
-    }*/
-
-    /*private void setupSearchFields() {
-        if (studentSearchField != null) {
-            studentSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterStudents());
-        }
-        if (teacherSearchField != null) {
-            teacherSearchField.textProperty().addListener((obs, oldVal, newVal) -> filterTeachers());
-        }
-    }
-
-    private void setupPagination() {
-        if (studentPagination != null) {
-            studentPagination.currentPageIndexProperty().addListener((obs, oldVal, newVal) -> updateStudentTable());
-        }
-        if (teacherPagination != null) {
-            teacherPagination.currentPageIndexProperty().addListener((obs, oldVal, newVal) -> updateTeacherTable());
-        }
-    }*/
-
-   /* private void filterTables() {
-        filterStudents();
-        filterTeachers();
-    }
-
-    private void filterStudents() {
-        if (studentSearchField == null || recentStudentsTable == null) return;
-
-        String searchText = studentSearchField.getText().toLowerCase();
-        LocalDate startDate = startDatePicker.getValue();
-        LocalDate endDate = endDatePicker.getValue();
-
-        ObservableList<Student> filtered = FXCollections.observableArrayList();
-        for (Student student : studentData) {
-            boolean matchesSearch = searchText.isEmpty() ||
-                    student.getStudentId().toLowerCase().contains(searchText) ||
-                    student.getFirstName().toLowerCase().contains(searchText) ||
-                    student.getLastName().toLowerCase().contains(searchText) ||
-                    (student.getClassName() != null && student.getClassName().toLowerCase().contains(searchText));
-
-            boolean matchesDate = true;
-            LocalDateTime createdAt = student.getCreatedAt();
-            if (createdAt != null) {
-                LocalDate createdDate = createdAt.toLocalDate();
-
-                if (startDate != null && createdDate.isBefore(startDate)) {
-                    matchesDate = false;
-                }
-                if (endDate != null && createdDate.isAfter(endDate)) {
-                    matchesDate = false;
-                }
-            }
-
-            if (matchesSearch && matchesDate) {
-                filtered.add(student);
-            }
-        }
-
-        studentPagination.setPageCount((int) Math.ceil((double) filtered.size() / PAGE_SIZE));
-        studentPagination.setCurrentPageIndex(0);
-        recentStudentsTable.setItems(getPage(filtered, 0, PAGE_SIZE));
-    }
-
-    private void filterTeachers() {
-        if (teacherSearchField == null || recentTeachersTable == null) return;
-
-        String searchText = teacherSearchField.getText().toLowerCase();
-        LocalDate startDate = startDatePicker.getValue();
-        LocalDate endDate = endDatePicker.getValue();
-
-        ObservableList<Instructor> filtered = FXCollections.observableArrayList();
-        for (Instructor teacher : teacherData) {
-            boolean matchesSearch = searchText.isEmpty() ||
-                    teacher.getTeacherId().toLowerCase().contains(searchText) ||
-                    teacher.getFirstName().toLowerCase().contains(searchText) ||
-                    teacher.getLastName().toLowerCase().contains(searchText) ||
-                    (teacher.getSubjectName() != null && teacher.getSubjectName().toLowerCase().contains(searchText));
-
-            boolean matchesDate = true;
-            LocalDateTime createdAt = teacher.getCreatedAt();
-            if (createdAt != null) {
-                LocalDate createdDate = createdAt.toLocalDate();
-
-                if (startDate != null && createdDate.isBefore(startDate)) {
-                    matchesDate = false;
-                }
-                if (endDate != null && createdDate.isAfter(endDate)) {
-                    matchesDate = false;
-                }
-            }
-
-            if (matchesSearch && matchesDate) {
-                filtered.add(teacher);
-            }
-        }
-
-        teacherPagination.setPageCount((int) Math.ceil((double) filtered.size() / PAGE_SIZE));
-        teacherPagination.setCurrentPageIndex(0);
-        recentTeachersTable.setItems(getPage(filtered, 0, PAGE_SIZE));
-    }
-
-
-    private void updateStudentTable() {
-        if (studentPagination == null || recentStudentsTable == null) return;
-        int currentPage = studentPagination.getCurrentPageIndex();
-        recentStudentsTable.setItems(getPage(studentData, currentPage, PAGE_SIZE));
-    }
-
-    private void updateTeacherTable() {
-        if (teacherPagination == null || recentTeachersTable == null) return;
-        int currentPage = teacherPagination.getCurrentPageIndex();
-        recentTeachersTable.setItems(getPage(teacherData, currentPage, PAGE_SIZE));
-    }*/
-
     private <T> ObservableList<T> getPage(ObservableList<T> data, int page, int size) {
         int fromIndex = page * size;
         int toIndex = Math.min(fromIndex + size, data.size());
@@ -1257,13 +1003,6 @@ public class DashboardController {
         }
         return FXCollections.observableArrayList(data.subList(fromIndex, toIndex));
     }
-
-    /*private void resetFilters() {
-        if (studentSearchField != null) studentSearchField.clear();
-        if (teacherSearchField != null) teacherSearchField.clear();
-        if (startDatePicker != null) startDatePicker.setValue(LocalDate.now().minusDays(30));
-        if (endDatePicker != null) endDatePicker.setValue(LocalDate.now());
-    }*/
 
     private void updateWindowTitle(String title) {
         try {
