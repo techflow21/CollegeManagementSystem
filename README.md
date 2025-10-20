@@ -1,4 +1,2 @@
 # College Management System
 
-
-
