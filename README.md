@@ -1,5 +1,3 @@
 ## College Management System
 
 
-
-
