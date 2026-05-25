@@ -148,10 +148,11 @@ public class StudentDetailsController {
 
             // Pass both student and image bytes to updateStudent
             studentService.updateStudent(student, studentImageBytes);
-            AlertUtil.showInfo("Success", "Student updated successfully!");
 
             Stage stage = (Stage) backButton.getScene().getWindow();
             stage.close();
+
+            AlertUtil.showInfo("Success", "Student updated successfully!");
 
         } catch (BusinessException e) {
             AlertUtil.showError("Business Error", e.getMessage());
