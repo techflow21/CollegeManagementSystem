@@ -236,7 +236,7 @@ public class SubjectService {
     }
 
     private boolean isSubjectAssignedToTeachers(int subjectId, Connection conn) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM teachers WHERE subject_id = ?";
+        String sql = "SELECT COUNT(*) FROM instructors WHERE subject_id = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, subjectId);
             try (ResultSet rs = stmt.executeQuery()) {

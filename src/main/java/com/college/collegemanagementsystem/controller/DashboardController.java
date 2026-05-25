@@ -158,8 +158,8 @@ public class DashboardController {
                         double windowWidth = bounds.getWidth() * 0.85;
                         double windowHeight = bounds.getHeight() * 0.90;
 
-                        stage.setMinWidth(1100);
-                        stage.setMinHeight(750);
+                        stage.setMinWidth(950);
+                        stage.setMinHeight(650);
                         stage.setWidth(windowWidth);
                         stage.setHeight(windowHeight);
 
@@ -187,11 +187,11 @@ public class DashboardController {
             if (menuContainer != null && menuContainer.getScene() != null) {
                 Stage stage = (Stage) menuContainer.getScene().getWindow();
                 if (stage != null) {
-                    stage.setMinWidth(1100);
-                    stage.setMinHeight(750);
-                    stage.setWidth(1200);
-                    stage.setHeight(850);
-                    logger.debug("Fallback window size set: 1200x850");
+                    stage.setMinWidth(950);
+                    stage.setMinHeight(650);
+                    stage.setWidth(1100);
+                    stage.setHeight(760);
+                    logger.debug("Fallback window size set: 1100x760");
                 }
             }
         } catch (Exception e) {
@@ -1006,8 +1006,10 @@ public class DashboardController {
 
     private void updateWindowTitle(String title) {
         try {
-            Stage stage = (Stage) menuContainer.getScene().getWindow();
-            stage.setTitle(title);
+            Stage stage = getCurrentStage();
+            if (stage != null) {
+                stage.setTitle(title);
+            }
         } catch (Exception e) {
             logger.warn("Could not update window title", e);
         }
@@ -1028,12 +1030,27 @@ public class DashboardController {
             Scene loginScene = new Scene(root);
             loginScene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
 
-            Stage stage = (Stage) menuContainer.getScene().getWindow();
-            stage.setScene(loginScene);
-            stage.setTitle("College Management System - Login");
+            Stage stage = getCurrentStage();
+            if (stage != null) {
+                stage.setScene(loginScene);
+                stage.setTitle("College Management System - Login");
+            } else {
+                logger.warn("Could not resolve window during logout, exiting application");
+                System.exit(0);
+            }
         } catch (IOException e) {
             logger.error("Error loading login screen", e);
             System.exit(1);
         }
+    }
+
+    private Stage getCurrentStage() {
+        if (menuContainer == null || menuContainer.getScene() == null) {
+            return null;
+        }
+        if (menuContainer.getScene().getWindow() instanceof Stage stage) {
+            return stage;
+        }
+        return null;
     }
 }

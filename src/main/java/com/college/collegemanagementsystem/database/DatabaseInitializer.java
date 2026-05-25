@@ -174,11 +174,37 @@ public class DatabaseInitializer {
 
     // Add this method to handle existing databases
     private static void addMissingColumns(Connection conn) throws SQLException {
+        migrateLegacyTeacherTable(conn);
+
         // Add image_path to students table if missing
         addColumnIfMissing(conn, "students", "image_path", "TEXT");
 
         // Add image_path to instructors table if missing
         addColumnIfMissing(conn, "instructors", "image_path", "TEXT");
+    }
+
+    private static void migrateLegacyTeacherTable(Connection conn) throws SQLException {
+        if (tableExists(conn, "instructors")) {
+            return;
+        }
+        if (!tableExists(conn, "teachers")) {
+            return;
+        }
+
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute("ALTER TABLE teachers RENAME TO instructors");
+            logger.info("Migrated legacy table name from teachers to instructors");
+        }
+    }
+
+    private static boolean tableExists(Connection conn, String tableName) throws SQLException {
+        String sql = "SELECT name FROM sqlite_master WHERE type='table' AND name = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, tableName);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        }
     }
 
     private static void addColumnIfMissing(Connection conn, String tableName, String columnName, String columnType) throws SQLException {
