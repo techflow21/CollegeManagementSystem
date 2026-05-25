@@ -228,12 +228,13 @@ public class StudentFormController {
             if (emailField != null) student.setEmail(emailField.getText().trim());
             if (classCombo != null) student.setClassId(getClassIdByName(classCombo.getValue()));
 
+            String successMessage;
             if (currentStudent == null) {
                 studentService.createStudent(student, currentImageData);
-                AlertUtil.showInfo("Success", "Student created successfully!");
+                successMessage = "Student created successfully!";
             } else {
                 studentService.updateStudent(student, currentImageData);
-                AlertUtil.showInfo("Success", "Student updated successfully!");
+                successMessage = "Student updated successfully!";
             }
 
             if (onSaveCallback != null) {
@@ -244,6 +245,8 @@ public class StudentFormController {
                 Stage stage = (Stage) saveButton.getScene().getWindow();
                 stage.close();
             }
+
+            AlertUtil.showInfo("Success", successMessage);
 
         } catch (BusinessException e) {
             AlertUtil.showError("Business Error", e.getMessage());
