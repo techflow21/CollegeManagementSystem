@@ -172,9 +172,18 @@ public class StudentController {
             modalStage.initModality(Modality.APPLICATION_MODAL);
             modalStage.initStyle(StageStyle.DECORATED);
             modalStage.setTitle(title);
-            modalStage.setScene(new Scene(root));
-            modalStage.setMinWidth(600);
-            modalStage.setMinHeight(700);
+            Scene modalScene = new Scene(root);
+            modalScene.getStylesheets().add(getClass().getResource("/styles/style.css").toExternalForm());
+            modalStage.setScene(modalScene);
+            modalStage.setMinWidth(520);
+            modalStage.setMinHeight(620);
+            modalStage.setWidth(800);
+            modalStage.setHeight(760);
+            modalStage.setResizable(true);
+
+            if (studentTable != null && studentTable.getScene() != null && studentTable.getScene().getWindow() instanceof Stage owner) {
+                modalStage.initOwner(owner);
+            }
 
             modalStage.showAndWait();
 

@@ -7,8 +7,8 @@
 
 .login-container {
     -fx-background-color: linear-gradient(to right, #f8f9fa, #ffffff);
-    -fx-min-width: 1200px;
-    -fx-min-height: 850px;
+    -fx-min-width: 900px;
+    -fx-min-height: 650px;
 }
 
 /* Login Image Container */
@@ -222,12 +222,12 @@
     -fx-background-color: #f8f9fa;
     -fx-border-color: #e9ecef;
     -fx-border-width: 0 1px 0 0;
-    -fx-max-width: 220px;
-    -fx-min-width: 200px;
+    -fx-max-width: 210px;
+    -fx-min-width: 150px;
 }
 
 .menu-button {
-    -fx-pref-width: 190px;
+    -fx-max-width: Infinity;
     -fx-pref-height: 48px;
     -fx-font-size: 14px;
     -fx-background-color: #1a2a6c;
@@ -244,7 +244,7 @@
     -fx-padding: 30px;
     -fx-spacing: 30px;
     -fx-background-color: #f5f7fa;
-    -fx-min-width: 1050px;
+    -fx-min-width: 0;
 }
 
 /* High DPI support */

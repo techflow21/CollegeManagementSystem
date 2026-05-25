@@ -31,7 +31,7 @@ public class StudentService {
                     stmt.setString(3, capitalizeFirstLetter(student.getLastName().trim()));
                     stmt.setDate(4, student.getDateOfBirth() != null ?
                             Date.valueOf(student.getDateOfBirth()) : null);
-                    stmt.setString(5, student.getGender());
+                    stmt.setString(5, student.getGender() != null ? student.getGender().toUpperCase() : null);
                     stmt.setString(6, student.getAddress() != null ? student.getAddress().trim() : null);
                     stmt.setString(7, student.getPhone() != null ? student.getPhone().trim() : null);
                     stmt.setString(8, student.getEmail() != null ? student.getEmail().trim().toLowerCase() : null);
@@ -162,7 +162,7 @@ public class StudentService {
                     stmt.setString(3, capitalizeFirstLetter(student.getLastName().trim()));
                     stmt.setDate(4, student.getDateOfBirth() != null ?
                             Date.valueOf(student.getDateOfBirth()) : null);
-                    stmt.setString(5, student.getGender());
+                    stmt.setString(5, student.getGender() != null ? student.getGender().toUpperCase() : null);
                     stmt.setString(6, student.getAddress() != null ? student.getAddress().trim() : null);
                     stmt.setString(7, student.getPhone() != null ? student.getPhone().trim() : null);
                     stmt.setString(8, student.getEmail() != null ? student.getEmail().trim().toLowerCase() : null);
